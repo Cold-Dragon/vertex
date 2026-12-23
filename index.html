@@ -425,13 +425,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
   .tug-say .badge { width: 38px; height: 38px; font-size: 22px; }
   .tug-screen { transform: none; }
 }
-/* Header: on wide screens the authors and links sit beside the title, so the hero figure starts higher on the page. */
+/* Header: slightly tighter than the default so the hero figure starts higher on the page. */
 header { padding: 44px 0 36px; }
-@media (min-width: 900px) {
-  .head-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: end; }
-  .head-side .authors { margin-top: 0; flex-direction: column; gap: 2px; }
-  .head-side .links { margin-top: 18px; }
-}
 
 /* Qualitative example as video */
 .examples-stack { display: grid; gap: 14px; }
