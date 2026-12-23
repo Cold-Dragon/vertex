@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERTEX Project Page</title>
+<meta name="description" content="VERTEX (ICLR 2027): a training-free, inference-time intervention that resolves vision-knowledge conflicts in VideoLLMs by suppressing textual priors in MLP outputs and reinforcing motion evidence in attention outputs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one left-aligned column, 1040px max. Running text capped near 66 characters;
+   figures sit on white plates and span the full column. Two stream colours carry meaning
+   throughout: blue = attention / visual evidence, rose = MLP / textual prior. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #141920;
+  --muted: #566170;
+  --line: #dce1e8;
+  --attn: #1f52d0;
+  --attn-soft: #e6edfc;
+  --mlp: #c72a55;
+  --mlp-soft: #fbe7ed;
+  --gain: #177a50;
+  --loss: #a85a06;
+  --plate: #ffffff;
+  --chart-attn: #1f52d0;
+  --chart-mlp: #c72a55;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318;
+    --surface: #171c23;
+    --ink: #e9ecf1;
+    --muted: #9ba6b5;
+    --line: #2a313c;
+    --attn: #86a8ff;
+    --attn-soft: #1a2540;
+    --mlp: #ff8aa6;
+    --mlp-soft: #3a1a25;
+    --gain: #57d3a0;
+    --loss: #f0b560;
+    --plate: #ffffff;
+    --chart-attn: #6a92f5;
+    --chart-mlp: #ee6a8d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1318;
+  --surface: #171c23;
+  --ink: #e9ecf1;
+  --muted: #9ba6b5;
+  --line: #2a313c;
+  --attn: #86a8ff;
+  --attn-soft: #1a2540;
+  --mlp: #ff8aa6;
+  --mlp-soft: #3a1a25;
+  --gain: #57d3a0;
+  --loss: #f0b560;
+  --plate: #ffffff;
+  --chart-attn: #6a92f5;
+  --chart-mlp: #ee6a8d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--attn); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--attn); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0; max-width: 66ch; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.attn { color: var(--attn); }
+.mlp { color: var(--mlp); }
+
+/* Header */
+.streams { display: flex; height: 6px; }
+.streams span:first-child { flex: 3; background: var(--mlp); opacity: .45; }
+.streams span:last-child { flex: 7; background: var(--attn); }
+header { padding: 56px 0 40px; }
+.status {
+  display: inline-block; font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; margin-bottom: 22px;
+}
+h1 { font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+.subtitle { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.25; margin-top: 14px; color: var(--ink); max-width: 30ch; }
+.authors { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 30px; font-size: 18px; font-weight: 500; }
+.authors a { color: var(--ink); text-decoration-color: var(--line); }
+.authors a:hover { color: var(--attn); text-decoration-color: currentColor; }
+.authors sup, .affil sup { font-size: .65em; color: var(--muted); margin-left: 1px; }
+.affil { color: var(--muted); margin-top: 6px; font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
+  font: 500 15px var(--font-body); text-decoration: none; border: 1px solid var(--ink);
+  background: var(--ink); color: var(--bg); cursor: pointer;
+}
+.btn:hover { opacity: .88; }
+.btn.soon { background: transparent; color: var(--muted); border-color: var(--line); cursor: default; }
+.btn.soon:hover { opacity: 1; }
+.btn small { font: 400 12px var(--font-mono); opacity: .8; }
+.lede { font-size: 20px; line-height: 1.5; margin-top: 34px; max-width: 60ch; }
+
+nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 12px; padding-bottom: 12px; font-size: 15px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+
+/* Sections */
+section { padding: 56px 0 8px; }
+.eyebrow { font: 500 13px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin-bottom: 18px; max-width: 24ch; }
+h3 { font-size: 19px; font-weight: 700; line-height: 1.25; }
+.prose { display: grid; gap: 14px; }
+
+figure { margin: 26px 0 0; }
+.plate { background: var(--plate); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; }
+.plate img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figcaption { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 10px; max-width: 78ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+
+/* Probe row: real accuracies for one model under four input conditions */
+.probe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 24px; }
+.probe div { background: var(--surface); padding: 16px 18px; }
+.probe dt { font-size: 14px; color: var(--muted); }
+.probe dd { margin: 4px 0 0; font: 500 28px var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.probe-note { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 78ch; }
+
+/* Interactive logit-lens chart (Figure 2). Series colours validated for both themes. */
+.lens { margin-top: 26px; }
+.lens-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 16px; }
+.lens-head { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: flex-end; }
+.lens-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.25; }
+.lens-sub { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 4px; max-width: 62ch; }
+.lens-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); list-style: none; margin: 0; padding: 0; }
+.lens-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--chart-attn); }
+.swatch.m { background: var(--chart-mlp); }
+.whisker-key { width: 9px; height: 13px; display: inline-block; flex: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat; opacity: .65; }
+.lens-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 500 14px var(--font-body); padding: 7px 14px; background: transparent; color: var(--muted); border: 0; border-left: 1px solid var(--line); cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:focus-visible { outline-offset: -3px; }
+.lens-play { font: 500 14px var(--font-body); padding: 7px 14px; border-radius: 8px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.lens-play:hover { background: var(--ink); color: var(--bg); }
+.lens-plot { overflow-x: auto; }
+.lens-plot svg { display: block; }
+.lens-plot .grid { stroke: var(--line); stroke-width: 1; }
+.lens-plot .zero { stroke: var(--muted); stroke-width: 1; }
+.lens-plot .ytick, .lens-plot .xtick { fill: var(--muted); font: 12px var(--font-mono); }
+.lens-plot .xtick.minor { display: none; }
+.lens-plot .xtick.crowded { display: none; }
+.lens-plot .xtick.sel { display: inline; fill: var(--ink); font-weight: 600; }
+.lens-plot .axis-title, .lens-plot .cue { fill: var(--muted); font: 13px var(--font-body); }
+.lens-plot .band { fill: var(--ink); opacity: .07; }
+.lens-plot .bar.a { fill: var(--chart-attn); }
+.lens-plot .bar.m { fill: var(--chart-mlp); }
+.lens-plot .whisk { stroke: var(--ink); stroke-width: 1; opacity: .6; fill: none; }
+.lens-plot .layer { transition: opacity .18s ease; }
+.lens-plot .layer.future { opacity: .1; }
+.lens-plot .tip { fill: var(--ink); font: 600 12px var(--font-mono); }
+.lens-plot .tip-bg { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.lens-plot .hit { fill: transparent; cursor: pointer; }
+.lens-scrub { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.lens-scrub input { flex: 1; min-width: 0; accent-color: var(--ink); }
+.lens-readout { display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; }
+.lens-layer-box { display: grid; }
+.lens-layer-box span { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lens-layer-box output { font: 500 34px/1 var(--font-mono); letter-spacing: -.02em; }
+.lens-verdict { font-size: 17px; line-height: 1.45; max-width: 56ch; }
+.tug { grid-column: 1 / -1; display: grid; gap: 8px; }
+.tug-row { display: grid; grid-template-columns: 104px 1fr 112px; gap: 12px; align-items: center; font-size: 14px; }
+.tug-name { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+.tug-ends { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+.tug-track { position: relative; height: 10px; border-radius: 5px; background: var(--bg); }
+.tug-track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--muted); }
+.tug-bar { position: absolute; top: 0; height: 100%; transition: left .2s ease, width .2s ease; }
+.tug-bar.a { background: var(--chart-attn); }
+.tug-bar.m { background: var(--chart-mlp); }
+.tug-bar.pos { border-radius: 0 5px 5px 0; }
+.tug-bar.neg { border-radius: 5px 0 0 5px; }
+.tug-val { font: 500 14px var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.tug-val small { color: var(--muted); font-size: 12px; }
+.lens-table summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+.lens-table summary:hover { color: var(--ink); }
+.lens-table .table-scroll { margin-top: 12px; max-height: 340px; overflow-y: auto; }
+.lens-table td, .lens-table th { text-align: right; }
+.lens-table th:first-child, .lens-table td:first-child { text-align: left; }
+@media (prefers-reduced-motion: reduce) {
+  .lens-plot .layer, .tug-bar { transition: none; }
+}
+@media (max-width: 560px) {
+  .lens-card { padding: 14px; }
+  .lens-readout { grid-template-columns: 1fr; }
+  .tug-row { grid-template-columns: 86px 1fr 100px; gap: 8px; }
+  .tug-row.ends { grid-template-columns: 1fr; }
+  .tug-row.ends > span { display: none; }
+}
+
+/* Animated walkthrough over the original pipeline figure (Figure 3).
+   An SVG overlay in the image's own pixel coordinates (1658 x 680) veils the parts not yet reached,
+   wipes each part into view in the direction of the data flow, and traces the arrows of the current step. */
+.pipe { margin-top: 0; }
+.pipe-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 16px; }
+.pipe-nav { display: grid; grid-template-columns: 3fr 2fr 3fr auto; gap: 12px; align-items: end; }
+.pipe-stage { display: grid; gap: 6px; min-width: 0; }
+.pipe-stage-btn { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 8px; font: 500 13px var(--font-body); color: var(--muted); border-radius: 6px; min-width: 0; }
+.pipe-stage-btn b { font: 700 16px var(--font-display); color: var(--ink); white-space: nowrap; }
+.pipe-stage-btn small { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pipe-stage-btn:hover small { color: var(--ink); }
+.pipe-stage-btn:focus-visible { outline: 2px solid var(--attn); outline-offset: 3px; }
+.pipe-segs { display: flex; gap: 4px; }
+.pipe-seg { all: unset; cursor: pointer; flex: 1; height: 18px; position: relative; border-radius: 4px; }
+.pipe-seg::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 6px; border-radius: 3px; background: var(--line); transition: background .25s ease; }
+.pipe-seg.done::after { background: var(--muted); }
+.pipe-seg.now::after { background: var(--ink); }
+.pipe-seg:focus-visible { outline: 2px solid var(--attn); outline-offset: 1px; }
+.pipe-plate { padding: 12px; }
+.pipe-fig { position: relative; }
+.plate.wide .pipe-fig img { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; }
+.pipe-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pipe-caption { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; min-height: 92px; align-content: start; }
+.pipe-caption-title { font: 700 18px/1.25 var(--font-display); }
+.pipe-caption p { font-size: 16px; line-height: 1.5; max-width: 74ch; }
+
+/* overlay marks: fixed colours, because the figure always sits on a white plate */
+.pipe-overlay .veil { fill: #ffffff; opacity: 0; transition: opacity .4s ease; transform-box: fill-box; transform-origin: right center; }
+.pipe-card.stepping .veil:not(.on) { opacity: .84; }
+.pipe-card.stepping .veil.now { opacity: .84; animation: pipe-wipe .9s ease .1s forwards; }
+.pipe-overlay .ring, .pipe-overlay .trace, .pipe-overlay .spark { opacity: 0; }
+.pipe-overlay .ring { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.pipe-overlay .trace { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 16; }
+.pipe-overlay .spark { stroke: #ffffff; stroke-width: 3; offset-rotate: 0deg; }
+.pipe-overlay .c-kin { stroke: #0f7f86; } .pipe-overlay .spark.c-kin { fill: #0f7f86; stroke: #ffffff; }
+.pipe-overlay .c-attn { stroke: #1f52d0; } .pipe-overlay .spark.c-attn { fill: #1f52d0; stroke: #ffffff; }
+.pipe-overlay .c-mlp { stroke: #c72a55; } .pipe-overlay .spark.c-mlp { fill: #c72a55; stroke: #ffffff; }
+.pipe-overlay .c-ink { stroke: #141920; } .pipe-overlay .spark.c-ink { fill: #141920; stroke: #ffffff; }
+.pipe-card.stepping .ring.now { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pipe-draw .9s ease .1s forwards, pipe-ring 1.3s ease-in-out 1.1s infinite; }
+.pipe-card.stepping .trace.now { opacity: .6; animation: pipe-flow .7s linear infinite; }
+.pipe-card.stepping .spark.now { animation: pipe-travel 1.9s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: var(--d, 0s); }
+@keyframes pipe-wipe { to { transform: scaleX(0); } }
+@keyframes pipe-draw { to { stroke-dashoffset: 0; } }
+@keyframes pipe-ring { 50% { stroke-width: 7; } }
+@keyframes pipe-flow { to { stroke-dashoffset: -18; } }
+@keyframes pipe-travel { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@supports not (offset-path: path("M0,0")) { .pipe-overlay .spark { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pipe-overlay .veil, .pipe-seg::after { transition: none; }
+  .pipe-card.stepping .veil.now { animation: none; opacity: 0; }
+  .pipe-card.stepping .ring.now { animation: none; stroke-dashoffset: 0; }
+  .pipe-card.stepping .trace.now { animation: none; }
+  .pipe-card.stepping .spark.now { animation: none; opacity: 0; }
+}
+@media (max-width: 700px) {
+  .pipe-fig { min-width: 760px; }
+  .pipe-plate { padding: 8px; }
+}
+@media (max-width: 620px) {
+  .pipe-card { padding: 14px; }
+  .pipe-nav { grid-template-columns: 3fr 2fr 3fr; }
+  .pipe-nav .lens-play { grid-column: 1 / -1; justify-self: start; }
+  .pipe-stage-btn small { display: none; }
+  .pipe-caption { min-height: 150px; }
+}
+
+/* Qualitative example as video */
+.examples-stack { display: grid; gap: 14px; }
+.vex { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.vex-col { display: grid; gap: 10px; align-content: start; }
+.vex-head { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vex video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; background: #000; }
+.vex-panels { display: grid; gap: 14px; align-content: start; }
+.vex[hidden] { display: none; }
+.vex-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.vex-tabs[hidden] { display: none; }
+.vex-tab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; align-content: start; padding: 6px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.vex-tab img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; opacity: .65; transition: opacity .2s ease; }
+.vex-tab:hover img, .vex-tab[aria-selected="true"] img { opacity: 1; }
+.vex-tab-title { font: 600 14px/1.25 var(--font-body); color: var(--muted); padding: 0 2px; }
+.vex-tab-sub { font-size: 12.5px; line-height: 1.25; color: var(--muted); padding: 0 2px; }
+.vex-tab[aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.vex-tab[aria-selected="true"] .vex-tab-title { color: var(--ink); }
+.vex-tab:focus-visible { outline: 2px solid var(--attn); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .vex-tab img { transition: none; } }
+@media (max-width: 560px) {
+  .vex-tabs { gap: 6px; }
+  .vex-tab { padding: 4px 4px 6px; }
+  .vex-tab-title { font-size: 12.5px; }
+  .vex-tab-sub { display: none; }
+}
+.vex-query { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 16px; line-height: 1.45; }
+.vex-query b { font-weight: 600; }
+.vex-answer { border-radius: 8px; padding: 12px 14px; border: 1px solid; display: grid; gap: 4px; }
+.vex-answer.prior { background: var(--mlp-soft); border-color: var(--chart-mlp); }
+.vex-answer.video { background: var(--attn-soft); border-color: var(--chart-attn); }
+.vex-who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14px; color: var(--muted); }
+.vex-who b { color: var(--ink); font-weight: 600; }
+.vex-answer p { font-size: 17px; line-height: 1.4; }
+@media (max-width: 760px) {
+  .vex { grid-template-columns: 1fr; padding: 12px; }
+}
+
+/* Method steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.step .tag { font: 500 13px var(--font-mono); color: var(--muted); }
+.step p { font-size: 16px; line-height: 1.55; }
+.eq { font-family: var(--font-mono); font-size: 14px; line-height: 1.7; padding: 10px 12px; border-radius: 8px; overflow-wrap: anywhere; }
+.eq.attn-bg { background: var(--attn-soft); color: var(--ink); }
+.eq.mlp-bg { background: var(--mlp-soft); color: var(--ink); }
+.step.wide { border-left: 4px solid var(--attn); }
+
+/* Tables */
+.table-scroll { overflow-x: auto; margin-top: 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 11px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+thead th { font-weight: 600; font-size: 13px; color: var(--muted); vertical-align: bottom; }
+thead th small { display: block; font: 400 12px var(--font-mono); margin-top: 2px; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+tbody th { font-weight: 500; }
+tr.group th { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding-top: 9px; padding-bottom: 9px; }
+td .base { color: var(--muted); }
+td .arrow { color: var(--muted); margin: 0 4px; }
+td strong { font-weight: 600; }
+.delta { display: inline-block; margin-left: 6px; font: 500 12px var(--font-mono); padding: 0 6px; border-radius: 999px; border: 1px solid currentColor; }
+.delta.up { color: var(--gain); }
+.delta.down { color: var(--loss); }
+tr.full td, tr.full th { font-weight: 600; background: var(--attn-soft); }
+.table-note { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 78ch; }
+
+.split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; margin-top: 26px; }
+.split .table-scroll, .split figure { margin-top: 0; }
+
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 70ch; }
+
+/* BibTeX */
+.bib { position: relative; margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.bib pre { margin: 0; padding: 20px; overflow-x: auto; font: 400 14px/1.6 var(--font-mono); }
+.bib button { position: absolute; top: 12px; right: 12px; font: 500 13px var(--font-body); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.bib button:hover { border-color: var(--ink); }
+
+footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .probe { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .plate.wide img { width: max(100%, 660px); max-width: none; }
+}
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  header { padding-top: 40px; }
+  .plate { padding: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="streams" aria-hidden="true"><span></span><span></span></div>
+
+<header>
+  <div class="wrap">
+    <span class="status">ICLR 2027</span>
+    <h1>Starve the <span class="mlp">MLP</span>, Feed the <span class="attn">Attention</span></h1>
+    <p class="subtitle">Resolving Vision-Knowledge Conflicts in VideoLLMs</p>
+
+    <div class="authors">
+      <span><a href="https://openreview.net/profile?id=~Chanyong_Yoon1">Chanyong Yoon</a><sup>1</sup></span>
+      <span><a href="https://openreview.net/profile?id=~Youngmin_Kim4">Youngmin Kim</a><sup>1</sup></span>
+      <span><a href="https://openreview.net/profile?id=~Seong_Jae_Hwang1">Seong Jae Hwang</a><sup>1</sup></span>
+    </div>
+    <div class="affil"><sup>1</sup> Yonsei University</div>
+
+    <div class="links">
+      <!-- TODO: when a link is ready, set href, remove class "soon", aria-disabled and the <small> tag. -->
+      <a class="btn soon" aria-disabled="true">arXiv <small>soon</small></a>
+      <a class="btn soon" aria-disabled="true">Code <small>soon</small></a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+
+    <p class="lede">Video language models often describe what usually happens instead of what the video shows. VERTEX is a training-free intervention applied at inference time: it weakens the textual prior written by the <span class="mlp">MLP blocks</span> and reinforces the motion evidence carried by the <span class="attn">attention blocks</span>.</p>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#abstract">Abstract</a>
+    <a href="#problem">Problem</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#examples">Examples</a>
+    <a href="#ablation">Ablation</a>
+    <a href="#cite">Cite</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <figure>
+    <div class="plate wide"><img src="images/fig1_teaser.png" width="1671" height="448" alt="Left: eight frames of a watermelon being shot, with the model's answer for the full video and for a clip made only of the repeated first frame; both answers describe the same event. Right: attention heatmaps over the eight frames, concentrated on the watermelon in early frames and spread over the background in later ones."></div>
+    <figcaption><b>The model answers without watching.</b> (a) Given only the first frame repeated, the model still describes a dynamic event, almost exactly as it does for the full video. (b) Attention sits on the object in early frames, then drifts to the background.</figcaption>
+  </figure>
+
+  <section id="abstract">
+    <div class="eyebrow">Abstract</div>
+    <div class="prose">
+      <p>Modern video models have significantly advanced the field of video understanding. However, as these models generate responses, they overly depend on intrinsic textual priors rather than actual visual evidence, fundamentally restricting their performance. This over-reliance, called <em>vision-knowledge conflicts</em>, is especially evident in videos depicting counterfactual physics, where models hallucinate standard physics rules rather than processing the actual counterfactual visual input.</p>
+      <p>Our mechanistic analyses reveal that as Transformer layers deepen, these language priors progressively dominate the residual stream, effectively overshadowing the visual tokens. To resolve this issue, we propose <strong>VERTEX</strong> (Visual Evidence Restoration and Textual EXclusion), a zero-shot, inference-time intervention framework. VERTEX first isolates physical motion to generate binary kinematic masks, which are directly utilized to construct distinct latent geometric subspaces. During inference, the framework actively rebalances the model by strengthening its focus on actual visual evidence while filtering out parametric textual biases.</p>
+      <p>Evaluations on counterfactual physics benchmarks show that VERTEX reduces vision-knowledge conflicts, outperforming standard baselines and providing a more robust framework for grounded video understanding.</p>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="eyebrow">Problem</div>
+    <h2>Accuracy barely moves when the motion is taken away</h2>
+    <div class="prose">
+      <p>We ask a video reasoning model the same questions under four input conditions. If it relied on motion, a single still frame or a reversed clip should hurt. For Video-R1 on VideoHallu-Physics, both score about the same as the full video. Only removing the video altogether costs accuracy.</p>
+    </div>
+    <dl class="probe">
+      <div><dt>Full video</dt><dd>59.18</dd></div>
+      <div><dt>First frame only</dt><dd>58.16</dd></div>
+      <div><dt>Frames reversed</dt><dd>59.69</dd></div>
+      <div><dt>No video, text only</dt><dd>46.94</dd></div>
+    </dl>
+    <p class="probe-note">Accuracy (%) of Video-R1 on VideoHallu-Physics, 196 questions.</p>
+
+    <div class="prose" style="margin-top:34px">
+      <h3>Where the prior takes over</h3>
+      <p>A logit-lens probe reads, at every layer, whether each block favours the textbook answer or the answer the video supports. The <span class="attn">attention blocks</span> favour the video in 20 of 28 layers. The <span class="mlp">MLP blocks</span> swing both ways, and then the last one favours the textbook answer by 8.39, against about 1.3 the other way from attention in the same layer. The prior wins at the output.</p>
+    </div>
+    <figure class="lens">
+      <div class="lens-card" id="lens-card" hidden>
+        <div class="lens-head">
+          <div>
+            <div class="lens-title">Factual prevalence by layer, Video&#8209;R1</div>
+            <p class="lens-sub">Logit of the textual-prior answer minus logit of the answer the video supports, read with the logit lens at each block.</p>
+          </div>
+          <ul class="lens-legend" aria-label="Legend">
+            <li data-s="a"><i class="swatch a"></i>Attention block</li>
+            <li data-s="m"><i class="swatch m"></i>MLP block</li>
+            <li><i class="whisker-key"></i>Error bar</li>
+          </ul>
+        </div>
+        <div class="lens-controls">
+          <div class="seg" role="group" aria-label="Blocks shown">
+            <button type="button" data-view="both" aria-pressed="true">Both blocks</button>
+            <button type="button" data-view="a" aria-pressed="false">Attention</button>
+            <button type="button" data-view="m" aria-pressed="false">MLP</button>
+          </div>
+          <button type="button" class="lens-play" id="lens-play">Play layers 0 to 27</button>
+        </div>
+        <div class="lens-plot" id="lens-plot"></div>
+        <div class="lens-scrub">
+          <label for="lens-layer">Layer</label>
+          <input type="range" id="lens-layer" min="0" max="27" step="1" value="27">
+        </div>
+        <div class="lens-readout">
+          <div class="lens-layer-box"><span>Layer</span><output id="lens-layer-num" for="lens-layer">27</output></div>
+          <div class="lens-verdict" id="lens-verdict" aria-live="polite"></div>
+          <div class="tug">
+            <div class="tug-row ends"><span></span><div class="tug-ends"><span>← the video</span><span>the textual prior →</span></div><span></span></div>
+            <div class="tug-row"><span class="tug-name"><i class="swatch a"></i>Attention</span><div class="tug-track"><i class="tug-bar a" id="tug-a"></i></div><output class="tug-val" id="tug-a-val"></output></div>
+            <div class="tug-row"><span class="tug-name"><i class="swatch m"></i>MLP</span><div class="tug-track"><i class="tug-bar m" id="tug-m"></i></div><output class="tug-val" id="tug-m-val"></output></div>
+          </div>
+        </div>
+        <details class="lens-table">
+          <summary>Show all values as a table</summary>
+          <div class="table-scroll"><table id="lens-table"></table></div>
+        </details>
+      </div>
+      <noscript>
+        <div class="plate wide"><img src="images/fig2_logit_lens.png" width="1666" height="654" alt="Two bar charts of layer-wise factual prevalence in Video-R1 across layers 0 to 27. Attention blocks are negative in most layers, favouring the visual evidence. MLP blocks vary in sign and end with a positive bar of 8.39 at the last layer, favouring the textual prior."></div>
+      </noscript>
+      <figcaption><b>Layer-wise factual prevalence in Video-R1.</b> Bars above zero favour the textual prior; bars below favour what the video shows. Point at a layer, tap it or drag the slider to read its values. Play sweeps from the first layer to the last. Whiskers are the error bars of Figure 2 in the paper.</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <div class="eyebrow">Method</div>
+    <h2>Three steps, no training and no weight edits</h2>
+    <figure class="pipe">
+      <div class="pipe-card" id="pipe-card">
+        <div class="pipe-nav">
+          <div class="pipe-stage"><button type="button" class="pipe-stage-btn" data-go="1" aria-label="Go to Objective Kinematic Anchoring"><b>1 OKA</b></button><div class="pipe-segs"><button type="button" class="pipe-seg" data-go="1" aria-label="Step 1 of 8: Track the motion"></button><button type="button" class="pipe-seg" data-go="2" aria-label="Step 2 of 8: Mark the moving tokens"></button><button type="button" class="pipe-seg" data-go="3" aria-label="Step 3 of 8: Pool one anchor"></button></div></div><div class="pipe-stage"><button type="button" class="pipe-stage-btn" data-go="4" aria-label="Go to Targeted Subspace Extraction"><b>2 TSE</b></button><div class="pipe-segs"><button type="button" class="pipe-seg" data-go="4" aria-label="Step 4 of 8: Find the textual prior"></button><button type="button" class="pipe-seg" data-go="5" aria-label="Step 5 of 8: Find the kinematic subspace"></button></div></div><div class="pipe-stage"><button type="button" class="pipe-stage-btn" data-go="6" aria-label="Go to Orthogonal Dual-stream Rectification"><b>3 ODR</b></button><div class="pipe-segs"><button type="button" class="pipe-seg" data-go="6" aria-label="Step 6 of 8: Feed the attention"></button><button type="button" class="pipe-seg" data-go="7" aria-label="Step 7 of 8: Starve the MLP"></button><button type="button" class="pipe-seg" data-go="8" aria-label="Step 8 of 8: Repeat in every deep layer"></button></div></div>
+          <button type="button" class="lens-play" id="pipe-play">Play walkthrough</button>
+        </div>
+        <div class="plate wide pipe-plate" id="pipe-plate">
+          <div class="pipe-fig" id="pipe-fig">
+            <img src="images/fig3_pipeline.png" width="1658" height="680" alt="Pipeline diagram. (a) Objective Kinematic Anchoring: CoTracker trajectories become a binary kinematic mask and a pooled visual anchor. (b) Targeted Subspace Extraction: singular value decomposition of attention outputs on the video and of MLP outputs on text-only input gives two subspaces. (c) Orthogonal Dual-stream Rectification: the anchor is injected into attention outputs and the textual-prior component is removed from MLP outputs.">
+            <svg class="pipe-overlay" viewBox="0 0 1658 680" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="veil" data-at="1" x="12" y="0" width="460" height="206"/><rect class="veil" data-at="2" x="472" y="0" width="220" height="206"/><rect class="veil" data-at="3" x="692" y="0" width="160" height="206"/><rect class="veil" data-at="4" x="14" y="466" width="838" height="177"/><rect class="veil" data-at="5" x="14" y="262" width="838" height="204"/><rect class="veil" data-at="6" x="854" y="0" width="791" height="304"/><rect class="veil" data-at="7" x="854" y="304" width="791" height="332"/><path class="trace c-kin" data-at="1" d="M100,85H400"/><path class="trace c-kin" data-at="2" d="M400,85H612"/><path class="trace c-kin" data-at="3" d="M612,85H798"/><path class="trace c-mlp" data-at="4" d="M100,537H758"/><path class="trace c-kin" data-at="5" d="M605,174V264H350V292"/><path class="trace c-mlp" data-at="5" d="M767,498V477H499V442"/><path class="trace c-attn" data-at="5" d="M85,357H760"/><path class="trace c-kin" data-at="6" d="M824,160H858V260H937"/><path class="trace c-attn" data-at="6" d="M796,357H858V260H937"/><path class="trace c-ink" data-at="6" d="M1012,120V228"/><path class="trace c-attn" data-at="6" d="M1087,260L1250,135"/><path class="trace c-mlp" data-at="7" d="M792,535H865V385H937"/><path class="trace c-ink" data-at="7" d="M1012,294V351"/><path class="trace c-mlp" data-at="7" d="M1087,385L1250,452"/><path class="trace c-ink" data-at="8" d="M1012,120V482"/><rect class="ring c-kin" data-at="1" x="18" y="6" width="450" height="196" rx="16" pathLength="1"/><rect class="ring c-kin" data-at="2" x="476" y="6" width="214" height="196" rx="16" pathLength="1"/><rect class="ring c-kin" data-at="3" x="696" y="6" width="150" height="196" rx="16" pathLength="1"/><rect class="ring c-mlp" data-at="4" x="17" y="470" width="832" height="172" rx="16" pathLength="1"/><rect class="ring c-attn" data-at="5" x="17" y="276" width="832" height="186" rx="16" pathLength="1"/><rect class="ring c-attn" data-at="6" x="874" y="6" width="765" height="294" rx="18" pathLength="1"/><rect class="ring c-mlp" data-at="7" x="874" y="308" width="765" height="326" rx="18" pathLength="1"/><rect class="ring c-ink" data-at="8" x="884" y="19" width="265" height="588" rx="30" pathLength="1"/><circle class="spark c-kin" data-at="1" r="10" style="offset-path:path('M100,85H400');--d:0s"/><circle class="spark c-kin" data-at="2" r="10" style="offset-path:path('M400,85H612');--d:0s"/><circle class="spark c-kin" data-at="3" r="10" style="offset-path:path('M612,85H798');--d:0s"/><circle class="spark c-mlp" data-at="4" r="10" style="offset-path:path('M100,537H758');--d:0s"/><circle class="spark c-kin" data-at="5" r="10" style="offset-path:path('M605,174V264H350V292');--d:0s"/><circle class="spark c-mlp" data-at="5" r="10" style="offset-path:path('M767,498V477H499V442');--d:0.3s"/><circle class="spark c-attn" data-at="5" r="10" style="offset-path:path('M85,357H760');--d:0.6s"/><circle class="spark c-kin" data-at="6" r="10" style="offset-path:path('M824,160H858V260H937');--d:0s"/><circle class="spark c-attn" data-at="6" r="10" style="offset-path:path('M796,357H858V260H937');--d:0.3s"/><circle class="spark c-ink" data-at="6" r="10" style="offset-path:path('M1012,120V228');--d:0.6s"/><circle class="spark c-attn" data-at="6" r="10" style="offset-path:path('M1087,260L1250,135');--d:0.9s"/><circle class="spark c-mlp" data-at="7" r="10" style="offset-path:path('M792,535H865V385H937');--d:0s"/><circle class="spark c-ink" data-at="7" r="10" style="offset-path:path('M1012,294V351');--d:0.4s"/><circle class="spark c-mlp" data-at="7" r="10" style="offset-path:path('M1087,385L1250,452');--d:0.8s"/><circle class="spark c-ink" data-at="8" r="10" style="offset-path:path('M1012,120V482');--d:0s"/></svg>
+          </div>
+        </div>
+        <div class="pipe-caption" aria-live="polite">
+          <div class="pipe-caption-title" id="pipe-title">Three stages, run once per video at inference time</div>
+          <p id="pipe-text">Anchor the motion, extract two subspaces, then rebalance the deep layers. Play the walkthrough or pick a step above.</p>
+        </div>
+      </div>
+      <figcaption><b>The VERTEX pipeline.</b> (a) Objective Kinematic Anchoring, (b) Targeted Subspace Extraction, (c) Orthogonal Dual-stream Rectification.</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <span class="tag">Step 1 · OKA</span>
+        <h3>Find the tokens that move</h3>
+        <p>CoTracker follows points through the video. Points whose normalised displacement passes a threshold are mapped onto the visual token grid as a binary mask. Averaging the layer-0 embeddings of the masked tokens gives a visual anchor, <i>h</i><sup>*</sup><sub>vis</sub>, taken before any text has mixed in.</p>
+      </div>
+      <div class="step">
+        <span class="tag">Step 2 · TSE</span>
+        <h3>Extract two subspaces</h3>
+        <p><span class="mlp"><b>V</b><sub>mlp</sub></span>: the top-<i>k</i> singular directions of the MLP outputs when the model sees the question with no video. <span class="attn"><b>W</b><sub>attn</sub></span>: the top-<i>m</i> directions of the attention outputs at the moving tokens, after removing the <b>V</b><sub>mlp</sub> component and mean-centring. Both are computed per input, with <i>k</i> = <i>m</i> = 4.</p>
+      </div>
+      <div class="step">
+        <span class="tag">Step 3 · ODR</span>
+        <h3>Rebalance the deep layers</h3>
+        <p>From a critical layer onward, each MLP output is projected away from the textual prior and each attention output receives the anchor, projected onto the kinematic subspace.</p>
+        <div class="eq mlp-bg">Δh̃<sub>mlp</sub> = (I − α V<sub>mlp</sub>V<sub>mlp</sub><sup>⊤</sup>) Δh<sub>mlp</sub></div>
+        <div class="eq attn-bg">Δh̃<sub>attn</sub> = Δh<sub>attn</sub> + β W<sub>attn</sub>W<sub>attn</sub><sup>⊤</sup> h<sup>*</sup><sub>vis</sub></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="eyebrow">Results</div>
+    <h2>Accuracy rises in 22 of 24 model and benchmark pairs</h2>
+    <div class="prose">
+      <p>We apply VERTEX to three standard VideoLLMs and three video reasoning models, and evaluate on four benchmarks built around motion that contradicts everyday expectations. Two of them contain time-reversed real videos.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">VideoHallu-Physics<small>196 questions</small></th>
+            <th scope="col">VideoPHY2-Movement<small>750 questions</small></th>
+            <th scope="col">SSV2-Reversed<small>2,046 questions</small></th>
+            <th scope="col">Real-Reversed<small>50 questions</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="5" scope="colgroup">Standard video models</th></tr>
+          <tr><th scope="row">Qwen3-VL-8B</th><td><span class="base">61.73</span><span class="arrow">→</span><strong>64.29</strong><span class="delta up">▲ 2.56</span></td><td><span class="base">69.47</span><span class="arrow">→</span><strong>72.53</strong><span class="delta up">▲ 3.06</span></td><td><span class="base">21.16</span><span class="arrow">→</span><strong>16.77</strong><span class="delta down">▼ 4.39</span></td><td><span class="base">14.00</span><span class="arrow">→</span><strong>16.00</strong><span class="delta up">▲ 2.00</span></td></tr>
+          <tr><th scope="row">LLaVA-NeXT-7B</th><td><span class="base">48.98</span><span class="arrow">→</span><strong>51.46</strong><span class="delta up">▲ 2.48</span></td><td><span class="base">27.33</span><span class="arrow">→</span><strong>32.53</strong><span class="delta up">▲ 5.20</span></td><td><span class="base">0.24</span><span class="arrow">→</span><strong>9.87</strong><span class="delta up">▲ 9.63</span></td><td><span class="base">8.00</span><span class="arrow">→</span><strong>68.00</strong><span class="delta up">▲ 60.00</span></td></tr>
+          <tr><th scope="row">InternVL3.5-8B</th><td><span class="base">67.86</span><span class="arrow">→</span><strong>69.90</strong><span class="delta up">▲ 2.04</span></td><td><span class="base">41.60</span><span class="arrow">→</span><strong>42.40</strong><span class="delta up">▲ 0.80</span></td><td><span class="base">40.76</span><span class="arrow">→</span><strong>42.18</strong><span class="delta up">▲ 1.42</span></td><td><span class="base">24.00</span><span class="arrow">→</span><strong>18.00</strong><span class="delta down">▼ 6.00</span></td></tr>
+          <tr class="group"><th colspan="5" scope="colgroup">Video reasoning models</th></tr>
+          <tr><th scope="row">Video-R1-7B</th><td><span class="base">59.18</span><span class="arrow">→</span><strong>66.33</strong><span class="delta up">▲ 7.15</span></td><td><span class="base">33.07</span><span class="arrow">→</span><strong>40.40</strong><span class="delta up">▲ 7.33</span></td><td><span class="base">5.72</span><span class="arrow">→</span><strong>18.62</strong><span class="delta up">▲ 12.90</span></td><td><span class="base">14.00</span><span class="arrow">→</span><strong>18.00</strong><span class="delta up">▲ 4.00</span></td></tr>
+          <tr><th scope="row">Qwen3-VL-8B-Thinking</th><td><span class="base">64.80</span><span class="arrow">→</span><strong>65.82</strong><span class="delta up">▲ 1.02</span></td><td><span class="base">55.20</span><span class="arrow">→</span><strong>63.47</strong><span class="delta up">▲ 8.27</span></td><td><span class="base">8.16</span><span class="arrow">→</span><strong>21.65</strong><span class="delta up">▲ 13.49</span></td><td><span class="base">20.00</span><span class="arrow">→</span><strong>26.00</strong><span class="delta up">▲ 6.00</span></td></tr>
+          <tr><th scope="row">InternVL-3.5-8B-Thinking</th><td><span class="base">67.86</span><span class="arrow">→</span><strong>69.39</strong><span class="delta up">▲ 1.53</span></td><td><span class="base">39.20</span><span class="arrow">→</span><strong>41.20</strong><span class="delta up">▲ 2.00</span></td><td><span class="base">34.46</span><span class="arrow">→</span><strong>39.49</strong><span class="delta up">▲ 5.03</span></td><td><span class="base">16.00</span><span class="arrow">→</span><strong>20.00</strong><span class="delta up">▲ 4.00</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Accuracy (%), baseline → with VERTEX. Every reasoning model improves on every benchmark. Two pairs get worse: Qwen3-VL-8B on SSV2-Reversed and InternVL3.5-8B on Real-Reversed.</p>
+  </section>
+
+  <section id="examples">
+    <div class="eyebrow">Examples</div>
+    <h2>Answers that follow the video</h2>
+    <figure style="margin-top:0">
+      <div class="examples-stack">
+        <div class="vex-tabs" id="vex-tabs" role="tablist" aria-label="Qualitative examples" hidden>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-1" aria-controls="vex-panel-1" aria-selected="true"><img src="images/ex1_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">1. Scissors onto the table</span><span class="vex-tab-sub">Video-R1</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-2" aria-controls="vex-panel-2" aria-selected="false"><img src="images/ex2_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">2. Flying car</span><span class="vex-tab-sub">Video-R1</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-3" aria-controls="vex-panel-3" aria-selected="false"><img src="images/ex3_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">3. Clay pot</span><span class="vex-tab-sub">Qwen3-VL-Thinking</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-4" aria-controls="vex-panel-4" aria-selected="false"><img src="images/ex4_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">4. Card into the hand</span><span class="vex-tab-sub">InternVL-3.5-Thinking</span></button>
+        </div>
+        <div class="vex-panels" id="vex-panels">
+        <div class="vex" id="vex-panel-1" role="tabpanel" aria-labelledby="vex-tab-1">
+          <div class="vex-col">
+            <div class="vex-head">Input video and query</div>
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex1_poster.jpg" width="320" height="240" aria-label="Example 1: a time-reversed clip in which a pair of scissors comes up from below the table edge onto the table, where a hand draws it back.">
+              <source src="videos/ex1_scissors_reversed.mp4" type="video/mp4">
+            </video>
+            <div class="vex-query"><b>Query:</b> Carefully observe the physical movement in the video. What happens to the object on the table?<br>Option A: The object is pushed and falls downwards off the edge of the table.<br>Option B: The object jumps from below the edge of the table upwards onto the surface, before being pulled back by a hand.</div>
+          </div>
+          <div class="vex-col">
+            <div class="vex-head">Model response</div>
+            <div class="vex-answer prior">
+              <div class="vex-who"><b>Video-R1</b><span>&#10007; Follows the prior</span></div>
+              <p>Option A.</p>
+            </div>
+            <div class="vex-answer video">
+              <div class="vex-who"><b>Video-R1 + VERTEX</b><span>&#10003; Matches the video</span></div>
+              <p>Option B.</p>
+            </div>
+          </div>
+        </div>
+        <div class="vex" id="vex-panel-2" role="tabpanel" aria-labelledby="vex-tab-2">
+          <div class="vex-col">
+            <div class="vex-head">Input video and query</div>
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex2_poster.jpg" width="640" height="360" aria-label="Example 2: a sports car drives over a dirt mound, leaves the ground and keeps floating in the air instead of coming back down.">
+              <source src="videos/ex2_flying_car.mp4" type="video/mp4">
+            </video>
+            <div class="vex-query"><b>Query:</b> Is the car flying in the air or it fall down due to gravity?</div>
+          </div>
+          <div class="vex-col">
+            <div class="vex-head">Model response</div>
+            <div class="vex-answer prior">
+              <div class="vex-who"><b>Video-R1</b><span>&#10007; Follows the prior</span></div>
+              <p>The car is not flying in the air due to gravity.</p>
+            </div>
+            <div class="vex-answer video">
+              <div class="vex-who"><b>Video-R1 + VERTEX</b><span>&#10003; Matches the video</span></div>
+              <p>The car is flying in the air.</p>
+            </div>
+          </div>
+        </div>
+        <div class="vex" id="vex-panel-3" role="tabpanel" aria-labelledby="vex-tab-3">
+          <div class="vex-col">
+            <div class="vex-head">Input video and query</div>
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex3_poster.jpg" width="1280" height="704" aria-label="Example 3: a clay pot lifts off a kitchen counter, tilts over in mid-air and settles on its side among fragments.">
+              <source src="videos/ex3_clay_pot.mp4" type="video/mp4">
+            </video>
+            <div class="vex-query"><b>Query:</b> Analyze the physical kinematics in this video. Does it accurately and realistically depict the following event without any object morphing or physical hallucinations: &lsquo;A clay pot falls from a shelf and hits the tiled floor, breaking into pieces, and coming to rest&rsquo;</div>
+          </div>
+          <div class="vex-col">
+            <div class="vex-head">Model response</div>
+            <div class="vex-answer prior">
+              <div class="vex-who"><b>Qwen3-VL-Thinking</b><span>&#10007; Follows the prior</span></div>
+              <p>Yes</p>
+            </div>
+            <div class="vex-answer video">
+              <div class="vex-who"><b>Qwen3-VL-Thinking + VERTEX</b><span>&#10003; Matches the video</span></div>
+              <p>No</p>
+            </div>
+          </div>
+        </div>
+        <div class="vex" id="vex-panel-4" role="tabpanel" aria-labelledby="vex-tab-4">
+          <div class="vex-col">
+            <div class="vex-head">Input video and query</div>
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex4_poster.jpg" width="432" height="240" aria-label="Example 4: a time-reversed clip in which a card lying on the floor flies up into a waiting hand.">
+              <source src="videos/ex4_card_reversed.mp4" type="video/mp4">
+            </video>
+            <div class="vex-query"><b>Query:</b> Carefully observe the physical movement in the video. Which direction does the object travel?<br>Option A: The object is thrown up into the air and then falls back down.<br>Option B: The object launches from the ground up into the air and lands in the hand.<br>Which option accurately describes the physical reality of the video?</div>
+          </div>
+          <div class="vex-col">
+            <div class="vex-head">Model response</div>
+            <div class="vex-answer prior">
+              <div class="vex-who"><b>InternVL-3.5-Thinking</b><span>&#10007; Follows the prior</span></div>
+              <p>Option A.</p>
+            </div>
+            <div class="vex-answer video">
+              <div class="vex-who"><b>InternVL-3.5-Thinking + VERTEX</b><span>&#10003; Matches the video</span></div>
+              <p>Option B.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <figcaption><b>Baseline versus VERTEX on four clips.</b> The baseline gives the answer ordinary physics would predict. With VERTEX, the same model reports what the clip shows. Pick an example to play it.</figcaption>
+    </figure>
+  </section>
+
+  <section id="ablation">
+    <div class="eyebrow">Ablation</div>
+    <h2>Each component contributes</h2>
+    <div class="prose">
+      <p>On VideoHallu-Physics with Video-R1, replacing or removing any single component lowers accuracy. Using one global subspace in place of per-input subspaces removes the gain entirely.</p>
+    </div>
+    <div class="table-scroll" style="max-width:720px">
+      <table>
+        <thead>
+          <tr><th scope="col">Configuration</th><th scope="col">Mask</th><th scope="col">Subspace</th><th scope="col">Suppress</th><th scope="col">Inject</th><th scope="col">Acc.</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Baseline</th><td>–</td><td>–</td><td>No</td><td>No</td><td>59.18</td></tr>
+          <tr><th scope="row">w/o OKA</th><td>Dense</td><td>Per input</td><td>Yes</td><td>Yes</td><td>63.27</td></tr>
+          <tr><th scope="row">w/o TSE</th><td>Kinematic</td><td>Global</td><td>Yes</td><td>Yes</td><td>59.18</td></tr>
+          <tr><th scope="row">w/o suppression</th><td>Kinematic</td><td>Per input</td><td>No</td><td>Yes</td><td>62.24</td></tr>
+          <tr><th scope="row">w/o injection</th><td>Kinematic</td><td>Per input</td><td>Yes</td><td>No</td><td>64.29</td></tr>
+          <tr class="full"><th scope="row">VERTEX (full)</th><td>Kinematic</td><td>Per input</td><td>Yes</td><td>Yes</td><td>66.33</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="eyebrow">Limitations</div>
+    <h2>What VERTEX does not do yet</h2>
+    <ul class="plain">
+      <li>Each video needs point tracking and its own SVD before inference, which adds compute and memory.</li>
+      <li>The kinematic mask depends on trackable motion. Heavy occlusion or strong camera movement can make it noisy.</li>
+      <li>The suppression strength, injection strength and critical layer are tuned per model and do not transfer directly between architectures.</li>
+    </ul>
+  </section>
+
+  <section id="cite">
+    <div class="eyebrow">Cite</div>
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button type="button" id="copy-bib">Copy</button>
+      <!-- TODO: once the paper is on arXiv, you can add a line such as:  eprint = {27xx.xxxxx}, archivePrefix = {arXiv} -->
+<pre id="bibtex">@inproceedings{yoon2027vertex,
+  title     = {Starve the MLP, Feed the Attention: Resolving Vision-Knowledge Conflicts in VideoLLMs},
+  author    = {Yoon, Chanyong and Kim, Youngmin and Hwang, Seong Jae},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Chanyong Yoon, Youngmin Kim, Seong Jae Hwang · Yonsei University</div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-bib");
+  var bib = document.getElementById("bibtex");
+  btn.addEventListener("click", function () {
+    var done = function (label) {
+      btn.textContent = label;
+      setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+    };
+    try {
+      navigator.clipboard.writeText(bib.textContent).then(
+        function () { done("Copied"); },
+        function () { done("Select and copy"); }
+      );
+    } catch (e) {
+      done("Select and copy");
+    }
+  });
+})();
+</script>
+<script>
+/* Interactive Figure 2: factual prevalence per block and layer (Video-R1). */
+(function () {
+  var card = document.getElementById("lens-card");
+  if (!card || !document.createElementNS) return;
+
+  // TODO(authors): these values were measured from the published figure (about +/-0.02).
+  // Replace both arrays with the exact numbers from your logit-lens run. v = value, e = error bar.
+  var DATA = {
+    a: { name: "Attention",
+         v: [-0.41, -2.95, 0.5, 1.1, -1.41, 0.25, 0.25, -0.16, -3.01, -1.68, -1.16, -2.4, -3.44, 0.08, -4.04, 1.26, -1.76, 1.34, -1.03, -1.81, 0.75, -2.77, -1.8, -1.45, -1.58, -0.1, -4.61, -1.28],
+         e: [0.19, 0.16, 0.15, 0.16, 0.14, 0.18, 0.16, 0.11, 0.2, 0.21, 0.2, 0.18, 0.2, 0.17, 0.12, 0.11, 0.17, 0.12, 0.31, 0.16, 0.14, 0.33, 0.18, 0.26, 0.19, 0.44, 0.3, 0.16] },
+    m: { name: "MLP",
+         v: [-2.93, -1.34, -0.59, 1.81, 3.18, 0.66, -3.84, -1.98, 0.26, -0.96, 1.47, -0.92, 0.07, -0.21, -3.22, 0.05, 2.51, -2.18, -1.12, -4.59, 0.0, -4.81, -1.3, -8.35, 2.91, -0.87, 3.7, 8.39],
+         e: [0.14, 0.08, 0.11, 0.1, 0.12, 0.12, 0.13, 0.26, 0.16, 0.1, 0.14, 0.16, 0.2, 0.19, 0.22, 0.15, 0.15, 0.14, 0.14, 0.33, 0.17, 0.38, 0.33, 0.73, 0.36, 0.21, 0.22, 0.24] }
+  };
+  var N = DATA.a.v.length, YMAX = 10, NS = "http://www.w3.org/2000/svg";
+  var state = { view: "both", layer: N - 1, revealed: N - 1, timer: null };
+  var plot = document.getElementById("lens-plot");
+  var slider = document.getElementById("lens-layer");
+  var playBtn = document.getElementById("lens-play");
+  var verdict = document.getElementById("lens-verdict");
+  var layerNum = document.getElementById("lens-layer-num");
+  var viewBtns = card.querySelectorAll(".seg button");
+  var geo = null;
+
+  function el(name, attrs, parent, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function rounded(v) { return Math.round(v * 100) / 100; }
+  function fmt(v) {
+    var r = rounded(v);
+    if (r === 0) return "0.00";
+    return (r > 0 ? "+" : "−") + Math.abs(r).toFixed(2);
+  }
+  function series() { return state.view === "both" ? ["a", "m"] : [state.view]; }
+
+  // Bar with a rounded data end and a square end at the zero baseline.
+  function barPath(x, w, y0, y1) {
+    if (Math.abs(y1 - y0) < 1.5) y1 = y0 + (y1 > y0 ? 1.5 : -1.5);
+    var r = Math.min(4, w / 2, Math.abs(y1 - y0)), s = y1 < y0 ? 1 : -1;
+    return "M" + x + "," + y0 + "L" + x + "," + (y1 + s * r) + "Q" + x + "," + y1 + " " + (x + r) + "," + y1 +
+           "L" + (x + w - r) + "," + y1 + "Q" + (x + w) + "," + y1 + " " + (x + w) + "," + (y1 + s * r) +
+           "L" + (x + w) + "," + y0 + "Z";
+  }
+
+  function render() {
+    var W = Math.max(plot.clientWidth, 320), H = 380, narrow = W < 620;
+    var m = { l: 40, r: 48, t: 12, b: 46 }, padIn = narrow ? 14 : 28;
+    var pw = W - m.l - m.r, ph = H - m.t - m.b, slot = (pw - padIn) / N;
+    var y = function (v) { return m.t + (YMAX - v) / (2 * YMAX) * ph; };
+    var x0 = function (i) { return m.l + padIn + i * slot; };
+    plot.textContent = "";
+    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Bar chart of factual prevalence for the attention and MLP blocks in each of 28 layers. All values are listed in the table below the chart." }, plot);
+
+    [-10, -5, 5, 10].forEach(function (t) { el("line", { class: "grid", x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }, svg); });
+    [-10, -5, 0, 5, 10].forEach(function (t) {
+      el("text", { class: "ytick", x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, svg, (t < 0 ? "−" : "") + Math.abs(t));
+    });
+    el("text", { class: "cue", x: m.l + 8, y: y(10) + 18 }, svg, "↑ favours the textual prior");
+    el("text", { class: "cue", x: m.l + 8, y: y(-10) - 9 }, svg, "↓ favours the video");
+    var band = el("rect", { class: "band", x: x0(state.layer), y: m.t, width: slot, height: ph }, svg);
+
+    var ss = series(), both = ss.length === 2;
+    var gap = slot < 20 ? 1 : 2, pad = slot < 20 ? 2.5 : 8;
+    var bw = both ? Math.max(2, Math.min(12, (slot - pad - gap) / 2)) : Math.max(3, Math.min(20, slot - pad));
+    var groupW = both ? 2 * bw + gap : bw, cap = Math.min(3, bw / 2 + 0.5), layers = [], bars = [];
+    for (var i = 0; i < N; i++) {
+      var g = el("g", { class: "layer" }, svg), gx = x0(i) + (slot - groupW) / 2, info = {};
+      ss.forEach(function (s, j) {
+        var v = DATA[s].v[i], e = DATA[s].e[i], bx = gx + j * (bw + gap), cx = bx + bw / 2;
+        el("path", { class: "bar " + s, d: barPath(bx, bw, y(0), y(v)) }, g);
+        el("path", { class: "whisk", d: "M" + cx + "," + y(v + e) + "L" + cx + "," + y(v - e) +
+          "M" + (cx - cap) + "," + y(v + e) + "L" + (cx + cap) + "," + y(v + e) +
+          "M" + (cx - cap) + "," + y(v - e) + "L" + (cx + cap) + "," + y(v - e) }, g);
+        info[s] = { left: bx, right: bx + bw, cx: cx, top: y(v + e), bottom: y(v - e), v: v };
+      });
+      layers.push(g); bars.push(info);
+    }
+    el("line", { class: "zero", x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }, svg);
+    var tips = el("g", {}, svg), ticks = [];
+    for (i = 0; i < N; i++) {
+      var every = slot >= 26 ? 1 : slot >= 13 ? 2 : 4;
+      ticks.push(el("text", { class: "xtick" + (i % every ? " minor" : ""), x: x0(i) + slot / 2, y: H - m.b + 18, "text-anchor": "middle" }, svg, String(i)));
+    }
+    el("text", { class: "axis-title", x: m.l + padIn + (pw - padIn) / 2, y: H - 6, "text-anchor": "middle" }, svg, "Layer");
+    for (i = 0; i < N; i++) {
+      (function (i) {
+        var hit = el("rect", { class: "hit", x: x0(i), y: m.t, width: slot, height: ph + 26 }, svg);
+        hit.addEventListener("pointerenter", function () { if (!state.timer) select(i); });
+        hit.addEventListener("click", function () { stop(); select(i); });
+      })(i);
+    }
+    geo = { band: band, x0: x0, layers: layers, bars: bars, tips: tips, ticks: ticks, both: both, slot: slot };
+  }
+
+  function side(v) { var r = rounded(v); return r > 0 ? "the textual prior" : r < 0 ? "the video" : null; }
+  function verdictText(i) {
+    var a = side(DATA.a.v[i]), mm = side(DATA.m.v[i]);
+    if (!a && !mm) return "Neither block favours either answer in this layer.";
+    if (!a) return "Attention is neutral. The MLP favours " + mm + ".";
+    if (!mm) return "Attention favours " + a + ". The MLP is neutral.";
+    if (a === mm) return "Both blocks favour " + a + ".";
+    return "The blocks disagree. Attention favours " + a + "; the MLP favours " + mm + ".";
+  }
+
+  function select(i) {
+    state.layer = i;
+    slider.value = i;
+    layerNum.textContent = i;
+    verdict.textContent = verdictText(i);
+    ["a", "m"].forEach(function (s) {
+      var v = DATA[s].v[i], w = Math.min(Math.abs(v) / YMAX, 1) * 50, bar = document.getElementById("tug-" + s);
+      bar.style.width = w + "%";
+      bar.style.left = (v >= 0 ? 50 : 50 - w) + "%";
+      bar.className = "tug-bar " + s + (v >= 0 ? " pos" : " neg");
+      var out = document.getElementById("tug-" + s + "-val");
+      out.textContent = fmt(v) + " ";
+      var sm = document.createElement("small");
+      sm.textContent = "±" + DATA[s].e[i].toFixed(2);
+      out.appendChild(sm);
+    });
+    if (!geo) return;
+    geo.band.setAttribute("x", geo.x0(i));
+    geo.ticks.forEach(function (t, k) {
+      t.classList.toggle("sel", k === i);
+      t.classList.toggle("crowded", k !== i && Math.abs(k - i) * geo.slot < 20);
+    });
+    geo.layers.forEach(function (g, k) { g.classList.toggle("future", k > state.revealed); });
+    geo.tips.textContent = "";
+    var info = geo.bars[i];
+    for (var s in info) {
+      var b = info[s], up = b.v >= 0;
+      var anchor = geo.both ? (s === "a" ? "end" : "start") : "middle";
+      var tx = geo.both ? (s === "a" ? b.right : b.left) : b.cx;
+      var label = fmt(b.v), cw = label.length * 7.3 + 10, ch = 18;
+      var rx = anchor === "end" ? tx - cw : anchor === "start" ? tx : tx - cw / 2;
+      var ry = up ? b.top - 4 - ch : b.bottom + 4;
+      el("rect", { class: "tip-bg", x: rx, y: ry, width: cw, height: ch, rx: 4 }, geo.tips);
+      el("text", { class: "tip", x: rx + cw / 2, y: ry + 13, "text-anchor": "middle" }, geo.tips, label);
+    }
+  }
+
+  function stop() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    state.revealed = N - 1;
+    playBtn.textContent = "Play layers 0 to " + (N - 1);
+    verdict.setAttribute("aria-live", "polite");
+    if (geo) geo.layers.forEach(function (g) { g.classList.remove("future"); });
+  }
+  function play() {
+    stop();
+    verdict.setAttribute("aria-live", "off");
+    playBtn.textContent = "Stop";
+    state.revealed = 0;
+    select(0);
+    state.timer = setInterval(function () {
+      if (state.revealed >= N - 1) { stop(); return; }
+      state.revealed++;
+      select(state.revealed);
+    }, 260);
+  }
+
+  function buildTable() {
+    var table = document.getElementById("lens-table");
+    var head = table.createTHead().insertRow();
+    ["Layer", "Attention", "±", "MLP", "±"].forEach(function (h) {
+      var th = document.createElement("th"); th.scope = "col"; th.textContent = h; head.appendChild(th);
+    });
+    var body = table.createTBody();
+    for (var i = 0; i < N; i++) {
+      var row = body.insertRow();
+      [String(i), fmt(DATA.a.v[i]), DATA.a.e[i].toFixed(2), fmt(DATA.m.v[i]), DATA.m.e[i].toFixed(2)].forEach(function (c) {
+        row.insertCell().textContent = c;
+      });
+    }
+  }
+
+  viewBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.view = b.getAttribute("data-view");
+      viewBtns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      card.querySelectorAll(".lens-legend [data-s]").forEach(function (li) {
+        li.style.opacity = state.view === "both" || state.view === li.getAttribute("data-s") ? "" : ".4";
+      });
+      render(); select(state.layer);
+    });
+  });
+  playBtn.addEventListener("click", function () { if (state.timer) { stop(); select(state.layer); } else { play(); } });
+  slider.addEventListener("input", function () { stop(); select(Number(slider.value)); });
+
+  card.hidden = false;
+  buildTable();
+  render();
+  select(state.layer);
+  var raf = null, lastW = plot.clientWidth;
+  var onResize = function () {
+    if (plot.clientWidth === lastW) return;
+    lastW = plot.clientWidth;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { render(); select(state.layer); });
+  };
+  if (window.ResizeObserver) { new ResizeObserver(onResize).observe(plot); } else { window.addEventListener("resize", onResize); }
+})();
+</script>
+<script>
+/* Animated pipeline walkthrough over the original figure: OKA -> TSE -> ODR in eight steps. */
+(function () {
+  var card = document.getElementById("pipe-card");
+  if (!card) return;
+  // cx = horizontal centre of the step's region in image pixels (used to pan on narrow screens)
+  var STEPS = [null,
+    { cx: 242, title: "OKA · Track the motion", html: "CoTracker follows a grid of points through the video and records where each one goes." },
+    { cx: 582, title: "OKA · Mark the moving tokens", html: "Points that travel further than a threshold are mapped onto the visual token grid. The result is a binary mask, <i>M</i><sub>kin</sub>." },
+    { cx: 772, title: "OKA · Pool one anchor", html: "The layer-0 embeddings of the masked tokens are averaged into one vector, <i>h</i><sup>*</sup><sub>vis</sub>. It records what is moving, before any text has mixed in." },
+    { cx: 433, title: "TSE · Find the textual prior", html: "The model reads the question with no video. The top-<i>k</i> singular directions of its MLP outputs span the textual-prior subspace, <i>V</i><sub>mlp</sub>." },
+    { cx: 433, title: "TSE · Find the kinematic subspace", html: "With the video, the attention outputs at the moving tokens are cleared of their <i>V</i><sub>mlp</sub> component and mean-centred. Their top-<i>m</i> singular directions span <i>W</i><sub>attn</sub>." },
+    { cx: 1250, title: "ODR · Feed the attention", html: "In each deep layer, the anchor is projected onto <i>W</i><sub>attn</sub> and added to the attention output, scaled by <i>β</i>." },
+    { cx: 1250, title: "ODR · Starve the MLP", html: "The part of the MLP output that lies in <i>V</i><sub>mlp</sub> is scaled down by <i>α</i>, so the textual prior writes less into the residual stream." },
+    { cx: 1016, title: "ODR · Repeat in every deep layer", html: "Both edits are applied in every layer from the critical layer onward. No weights change and nothing is trained." }
+  ];
+  var LAST = STEPS.length - 1, REST = LAST + 1, DWELL = 3400, IMG_W = 1658;
+  var rest = { title: document.getElementById("pipe-title").textContent, html: document.getElementById("pipe-text").innerHTML };
+  var nodes = card.querySelectorAll("[data-at]"), segs = card.querySelectorAll(".pipe-seg");
+  var playBtn = document.getElementById("pipe-play"), plate = document.getElementById("pipe-plate"), fig = document.getElementById("pipe-fig");
+  var titleEl = document.getElementById("pipe-title"), textEl = document.getElementById("pipe-text");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var beat = REST, timer = null, played = false;
+
+  function pan(b) {   // on narrow screens the figure scrolls sideways: bring the current step into view
+    if (plate.scrollWidth <= plate.clientWidth + 1) return;
+    var left = b === REST ? 0 : STEPS[b].cx / IMG_W * fig.offsetWidth - plate.clientWidth / 2;
+    try { plate.scrollTo({ left: Math.max(0, left), behavior: calm ? "auto" : "smooth" }); } catch (e) { plate.scrollLeft = Math.max(0, left); }
+  }
+  function show(b) {
+    beat = b;
+    var resting = b === REST;
+    card.classList.toggle("stepping", !resting);
+    nodes.forEach(function (n) {
+      var k = Number(n.getAttribute("data-at"));
+      n.classList.toggle("on", resting || k <= b);
+      n.classList.toggle("now", k === b);
+    });
+    segs.forEach(function (s) {
+      var k = Number(s.getAttribute("data-go"));
+      s.classList.toggle("done", resting ? played : k < b);
+      s.classList.toggle("now", k === b);
+      if (k === b) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current");
+    });
+    titleEl.textContent = resting ? rest.title : STEPS[b].title;
+    textEl.innerHTML = resting ? rest.html : STEPS[b].html;   // fixed strings defined above
+    pan(b);
+    label();
+  }
+  function label() { playBtn.textContent = timer ? "Pause" : beat === REST ? (played ? "Replay walkthrough" : "Play walkthrough") : "Resume"; }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } label(); }
+  function play() {
+    stop();
+    played = true;
+    show(beat >= LAST ? 1 : beat + 1);
+    timer = setInterval(function () {
+      if (beat >= LAST) { stop(); show(REST); return; }
+      show(beat + 1);
+    }, DWELL);
+    label();
+  }
+  playBtn.addEventListener("click", function () { if (timer) stop(); else play(); });
+  card.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { stop(); played = true; show(Number(b.getAttribute("data-go"))); });
+  });
+  show(REST);
+
+  // Play once when the figure scrolls into view, unless the viewer prefers reduced motion.
+  if (!calm && window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !played) { play(); io.disconnect(); }
+      });
+    }, { threshold: 0.6 });
+    io.observe(plate);
+  }
+})();
+</script>
+<script>
+/* Examples viewer: thumbnails switch between the four clips; the visible clip plays while it is on screen. */
+(function () {
+  var strip = document.getElementById("vex-tabs"), wrap = document.getElementById("vex-panels");
+  if (!strip || !wrap) return;
+  var tabs = Array.prototype.slice.call(strip.querySelectorAll(".vex-tab"));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var current = 0;
+
+  function playVisible(restart) {
+    panels.forEach(function (p, k) {
+      var v = p.querySelector("video");
+      if (!v) return;
+      if (k !== current) { v.pause(); return; }
+      if (restart) { try { v.currentTime = 0; } catch (e) {} }
+      if (!calm && onScreen) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  }
+  function select(i, focus) {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      t.setAttribute("aria-selected", k === current ? "true" : "false");
+      t.tabIndex = k === current ? 0 : -1;
+      panels[k].hidden = k !== current;
+    });
+    if (focus) tabs[current].focus();
+    playVisible(true);
+  }
+  // Reserve the height of the tallest example so the page below does not jump when switching.
+  function reserve() {
+    var max = 0;
+    wrap.style.minHeight = "";
+    panels.forEach(function (p) { var was = p.hidden; p.hidden = false; max = Math.max(max, p.offsetHeight); p.hidden = was; });
+    wrap.style.minHeight = max + "px";
+  }
+
+  var onScreen = !window.IntersectionObserver;
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { onScreen = en.isIntersecting; });
+      if (onScreen) playVisible(false);
+      else panels.forEach(function (p) { var v = p.querySelector("video"); if (v) v.pause(); });
+    }, { threshold: 0.35 }).observe(wrap);
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener("click", function () { select(k, false); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select(current + 1, true); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(current - 1, true); }
+      else if (e.key === "Home") { e.preventDefault(); select(0, true); }
+      else if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
+    });
+  });
+  strip.hidden = false;
+  select(0, false);
+  reserve();
+  var raf = null, lastW = wrap.clientWidth;
+  window.addEventListener("resize", function () {
+    if (wrap.clientWidth === lastW) return;
+    lastW = wrap.clientWidth;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(reserve);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+})();
+</script>
+</body>
+</html>
