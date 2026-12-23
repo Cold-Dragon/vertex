@@ -420,7 +420,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
 <main class="wrap">
 
   <figure>
-    <div class="plate wide"><img src="images/fig1_teaser.png" width="1671" height="448" alt="Left: eight frames of a watermelon being shot, with the model's answer for the full video and for a clip made only of the repeated first frame; both answers describe the same event. Right: attention heatmaps over the eight frames, concentrated on the watermelon in early frames and spread over the background in later ones."></div>
+    <div class="plate wide"><img src="fig1_teaser.png" width="1671" height="448" alt="Left: eight frames of a watermelon being shot, with the model's answer for the full video and for a clip made only of the repeated first frame; both answers describe the same event. Right: attention heatmaps over the eight frames, concentrated on the watermelon in early frames and spread over the background in later ones."></div>
     <figcaption><b>The model answers without watching.</b> (a) Given only the first frame repeated, the model still describes a dynamic event, almost exactly as it does for the full video. (b) Attention sits on the object in early frames, then drifts to the background.</figcaption>
   </figure>
 
@@ -492,7 +492,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
         </details>
       </div>
       <noscript>
-        <div class="plate wide"><img src="images/fig2_logit_lens.png" width="1666" height="654" alt="Two bar charts of layer-wise factual prevalence in Video-R1 across layers 0 to 27. Attention blocks are negative in most layers, favouring the visual evidence. MLP blocks vary in sign and end with a positive bar of 8.39 at the last layer, favouring the textual prior."></div>
+        <div class="plate wide"><img src="fig2_logit_lens.png" width="1666" height="654" alt="Two bar charts of layer-wise factual prevalence in Video-R1 across layers 0 to 27. Attention blocks are negative in most layers, favouring the visual evidence. MLP blocks vary in sign and end with a positive bar of 8.39 at the last layer, favouring the textual prior."></div>
       </noscript>
       <figcaption><b>Layer-wise factual prevalence in Video-R1.</b> Bars above zero favour the textual prior; bars below favour what the video shows. Point at a layer, tap it or drag the slider to read its values. Play sweeps from the first layer to the last. Whiskers are the error bars of Figure 2 in the paper.</figcaption>
     </figure>
@@ -509,7 +509,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
         </div>
         <div class="plate wide pipe-plate" id="pipe-plate">
           <div class="pipe-fig" id="pipe-fig">
-            <img src="images/fig3_pipeline.png" width="1658" height="680" alt="Pipeline diagram. (a) Objective Kinematic Anchoring: CoTracker trajectories become a binary kinematic mask and a pooled visual anchor. (b) Targeted Subspace Extraction: singular value decomposition of attention outputs on the video and of MLP outputs on text-only input gives two subspaces. (c) Orthogonal Dual-stream Rectification: the anchor is injected into attention outputs and the textual-prior component is removed from MLP outputs.">
+            <img src="fig3_pipeline.png" width="1658" height="680" alt="Pipeline diagram. (a) Objective Kinematic Anchoring: CoTracker trajectories become a binary kinematic mask and a pooled visual anchor. (b) Targeted Subspace Extraction: singular value decomposition of attention outputs on the video and of MLP outputs on text-only input gives two subspaces. (c) Orthogonal Dual-stream Rectification: the anchor is injected into attention outputs and the textual-prior component is removed from MLP outputs.">
             <svg class="pipe-overlay" viewBox="0 0 1658 680" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="veil" data-at="1" x="12" y="0" width="460" height="206"/><rect class="veil" data-at="2" x="472" y="0" width="220" height="206"/><rect class="veil" data-at="3" x="692" y="0" width="160" height="206"/><rect class="veil" data-at="4" x="14" y="466" width="838" height="177"/><rect class="veil" data-at="5" x="14" y="262" width="838" height="204"/><rect class="veil" data-at="6" x="854" y="0" width="791" height="304"/><rect class="veil" data-at="7" x="854" y="304" width="791" height="332"/><path class="trace c-kin" data-at="1" d="M100,85H400"/><path class="trace c-kin" data-at="2" d="M400,85H612"/><path class="trace c-kin" data-at="3" d="M612,85H798"/><path class="trace c-mlp" data-at="4" d="M100,537H758"/><path class="trace c-kin" data-at="5" d="M605,174V264H350V292"/><path class="trace c-mlp" data-at="5" d="M767,498V477H499V442"/><path class="trace c-attn" data-at="5" d="M85,357H760"/><path class="trace c-kin" data-at="6" d="M824,160H858V260H937"/><path class="trace c-attn" data-at="6" d="M796,357H858V260H937"/><path class="trace c-ink" data-at="6" d="M1012,120V228"/><path class="trace c-attn" data-at="6" d="M1087,260L1250,135"/><path class="trace c-mlp" data-at="7" d="M792,535H865V385H937"/><path class="trace c-ink" data-at="7" d="M1012,294V351"/><path class="trace c-mlp" data-at="7" d="M1087,385L1250,452"/><path class="trace c-ink" data-at="8" d="M1012,120V482"/><rect class="ring c-kin" data-at="1" x="18" y="6" width="450" height="196" rx="16" pathLength="1"/><rect class="ring c-kin" data-at="2" x="476" y="6" width="214" height="196" rx="16" pathLength="1"/><rect class="ring c-kin" data-at="3" x="696" y="6" width="150" height="196" rx="16" pathLength="1"/><rect class="ring c-mlp" data-at="4" x="17" y="470" width="832" height="172" rx="16" pathLength="1"/><rect class="ring c-attn" data-at="5" x="17" y="276" width="832" height="186" rx="16" pathLength="1"/><rect class="ring c-attn" data-at="6" x="874" y="6" width="765" height="294" rx="18" pathLength="1"/><rect class="ring c-mlp" data-at="7" x="874" y="308" width="765" height="326" rx="18" pathLength="1"/><rect class="ring c-ink" data-at="8" x="884" y="19" width="265" height="588" rx="30" pathLength="1"/><circle class="spark c-kin" data-at="1" r="10" style="offset-path:path('M100,85H400');--d:0s"/><circle class="spark c-kin" data-at="2" r="10" style="offset-path:path('M400,85H612');--d:0s"/><circle class="spark c-kin" data-at="3" r="10" style="offset-path:path('M612,85H798');--d:0s"/><circle class="spark c-mlp" data-at="4" r="10" style="offset-path:path('M100,537H758');--d:0s"/><circle class="spark c-kin" data-at="5" r="10" style="offset-path:path('M605,174V264H350V292');--d:0s"/><circle class="spark c-mlp" data-at="5" r="10" style="offset-path:path('M767,498V477H499V442');--d:0.3s"/><circle class="spark c-attn" data-at="5" r="10" style="offset-path:path('M85,357H760');--d:0.6s"/><circle class="spark c-kin" data-at="6" r="10" style="offset-path:path('M824,160H858V260H937');--d:0s"/><circle class="spark c-attn" data-at="6" r="10" style="offset-path:path('M796,357H858V260H937');--d:0.3s"/><circle class="spark c-ink" data-at="6" r="10" style="offset-path:path('M1012,120V228');--d:0.6s"/><circle class="spark c-attn" data-at="6" r="10" style="offset-path:path('M1087,260L1250,135');--d:0.9s"/><circle class="spark c-mlp" data-at="7" r="10" style="offset-path:path('M792,535H865V385H937');--d:0s"/><circle class="spark c-ink" data-at="7" r="10" style="offset-path:path('M1012,294V351');--d:0.4s"/><circle class="spark c-mlp" data-at="7" r="10" style="offset-path:path('M1087,385L1250,452');--d:0.8s"/><circle class="spark c-ink" data-at="8" r="10" style="offset-path:path('M1012,120V482');--d:0s"/></svg>
           </div>
         </div>
@@ -580,17 +580,17 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
     <figure style="margin-top:0">
       <div class="examples-stack">
         <div class="vex-tabs" id="vex-tabs" role="tablist" aria-label="Qualitative examples" hidden>
-          <button type="button" class="vex-tab" role="tab" id="vex-tab-1" aria-controls="vex-panel-1" aria-selected="true"><img src="images/ex1_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">1. Scissors onto the table</span><span class="vex-tab-sub">Video-R1</span></button>
-          <button type="button" class="vex-tab" role="tab" id="vex-tab-2" aria-controls="vex-panel-2" aria-selected="false"><img src="images/ex2_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">2. Flying car</span><span class="vex-tab-sub">Video-R1</span></button>
-          <button type="button" class="vex-tab" role="tab" id="vex-tab-3" aria-controls="vex-panel-3" aria-selected="false"><img src="images/ex3_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">3. Clay pot</span><span class="vex-tab-sub">Qwen3-VL-Thinking</span></button>
-          <button type="button" class="vex-tab" role="tab" id="vex-tab-4" aria-controls="vex-panel-4" aria-selected="false"><img src="images/ex4_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">4. Card into the hand</span><span class="vex-tab-sub">InternVL-3.5-Thinking</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-1" aria-controls="vex-panel-1" aria-selected="true"><img src="ex1_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">1. Scissors onto the table</span><span class="vex-tab-sub">Video-R1</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-2" aria-controls="vex-panel-2" aria-selected="false"><img src="ex2_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">2. Flying car</span><span class="vex-tab-sub">Video-R1</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-3" aria-controls="vex-panel-3" aria-selected="false"><img src="ex3_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">3. Clay pot</span><span class="vex-tab-sub">Qwen3-VL-Thinking</span></button>
+          <button type="button" class="vex-tab" role="tab" id="vex-tab-4" aria-controls="vex-panel-4" aria-selected="false"><img src="ex4_poster.jpg" alt="" loading="lazy"><span class="vex-tab-title">4. Card into the hand</span><span class="vex-tab-sub">InternVL-3.5-Thinking</span></button>
         </div>
         <div class="vex-panels" id="vex-panels">
         <div class="vex" id="vex-panel-1" role="tabpanel" aria-labelledby="vex-tab-1">
           <div class="vex-col">
             <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex1_poster.jpg" width="320" height="240" aria-label="Example 1: a time-reversed clip in which a pair of scissors comes up from below the table edge onto the table, where a hand draws it back.">
-              <source src="videos/ex1_scissors_reversed.mp4" type="video/mp4">
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex1_poster.jpg" width="320" height="240" aria-label="Example 1: a time-reversed clip in which a pair of scissors comes up from below the table edge onto the table, where a hand draws it back.">
+              <source src="ex1_scissors_reversed.mp4" type="video/mp4">
             </video>
             <div class="vex-query"><b>Query:</b> Carefully observe the physical movement in the video. What happens to the object on the table?<br>Option A: The object is pushed and falls downwards off the edge of the table.<br>Option B: The object jumps from below the edge of the table upwards onto the surface, before being pulled back by a hand.</div>
           </div>
@@ -609,8 +609,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
         <div class="vex" id="vex-panel-2" role="tabpanel" aria-labelledby="vex-tab-2">
           <div class="vex-col">
             <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex2_poster.jpg" width="640" height="360" aria-label="Example 2: a sports car drives over a dirt mound, leaves the ground and keeps floating in the air instead of coming back down.">
-              <source src="videos/ex2_flying_car.mp4" type="video/mp4">
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex2_poster.jpg" width="640" height="360" aria-label="Example 2: a sports car drives over a dirt mound, leaves the ground and keeps floating in the air instead of coming back down.">
+              <source src="ex2_flying_car.mp4" type="video/mp4">
             </video>
             <div class="vex-query"><b>Query:</b> Is the car flying in the air or it fall down due to gravity?</div>
           </div>
@@ -629,8 +629,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
         <div class="vex" id="vex-panel-3" role="tabpanel" aria-labelledby="vex-tab-3">
           <div class="vex-col">
             <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex3_poster.jpg" width="1280" height="704" aria-label="Example 3: a clay pot lifts off a kitchen counter, tilts over in mid-air and settles on its side among fragments.">
-              <source src="videos/ex3_clay_pot.mp4" type="video/mp4">
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex3_poster.jpg" width="1280" height="704" aria-label="Example 3: a clay pot lifts off a kitchen counter, tilts over in mid-air and settles on its side among fragments.">
+              <source src="ex3_clay_pot.mp4" type="video/mp4">
             </video>
             <div class="vex-query"><b>Query:</b> Analyze the physical kinematics in this video. Does it accurately and realistically depict the following event without any object morphing or physical hallucinations: &lsquo;A clay pot falls from a shelf and hits the tiled floor, breaking into pieces, and coming to rest&rsquo;</div>
           </div>
@@ -649,8 +649,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
         <div class="vex" id="vex-panel-4" role="tabpanel" aria-labelledby="vex-tab-4">
           <div class="vex-col">
             <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="images/ex4_poster.jpg" width="432" height="240" aria-label="Example 4: a time-reversed clip in which a card lying on the floor flies up into a waiting hand.">
-              <source src="videos/ex4_card_reversed.mp4" type="video/mp4">
+            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex4_poster.jpg" width="432" height="240" aria-label="Example 4: a time-reversed clip in which a card lying on the floor flies up into a waiting hand.">
+              <source src="ex4_card_reversed.mp4" type="video/mp4">
             </video>
             <div class="vex-query"><b>Query:</b> Carefully observe the physical movement in the video. Which direction does the object travel?<br>Option A: The object is thrown up into the air and then falls back down.<br>Option B: The object launches from the ground up into the air and lands in the hand.<br>Which option accurately describes the physical reality of the video?</div>
           </div>
