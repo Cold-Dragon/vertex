@@ -557,6 +557,31 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
 }
 @media (max-width: 480px) { .wrap { padding: 0 16px; } }
 
+/* Examples viewer: compact clip picker; the clip on the left at full height, the query and the two answers
+   stacked on the right so the two columns end at the same line. */
+.vex-screen { display: grid; align-items: center; background: #000; border-radius: 10px; overflow: hidden; }
+.vex .vex-screen video { border-radius: 0; }
+@media (min-width: 900px) {
+  .vex-tab { grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 8px; }
+  .vex-tab img { grid-row: 1 / 3; }
+  .vex-tab-title { align-self: end; font-size: 15px; }
+  .vex-tab-sub { align-self: start; }
+}
+@media (min-width: 761px) {
+  .vex { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(min-content, 1fr) minmax(min-content, 1fr); gap: 10px 24px; align-items: stretch; padding: 20px; }
+  .vex-panels { align-content: stretch; }
+  .vex-col { display: contents; }
+  .vex-head.v { grid-column: 1; grid-row: 1; }
+  .vex-screen { grid-column: 1; grid-row: 2 / 6; }
+  .vex-head.q { grid-column: 2; grid-row: 1; }
+  .vex-query { grid-column: 2; grid-row: 2; }
+  .vex-head.r { grid-column: 2; grid-row: 3; margin-top: 8px; }
+  .vex-answer.prior { grid-column: 2; grid-row: 4; }
+  .vex-answer.video { grid-column: 2; grid-row: 5; }
+  .vex-answer { align-content: center; padding: 14px 18px; gap: 6px; }
+  .vex-answer p { font-size: 19px; font-weight: 600; max-width: none; }
+}
+
 </style>
 </head>
 <body>
@@ -886,14 +911,15 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
         <div class="vex-panels" id="vex-panels">
         <div class="vex" id="vex-panel-1" role="tabpanel" aria-labelledby="vex-tab-1">
           <div class="vex-col">
-            <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex1_poster.jpg" width="320" height="240" aria-label="Example 1: a time-reversed clip in which a pair of scissors comes up from below the table edge onto the table, where a hand draws it back.">
+            <div class="vex-head v">Input video</div>
+            <div class="vex-screen"><video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex1_poster.jpg" width="320" height="240" aria-label="Example 1: a time-reversed clip in which a pair of scissors comes up from below the table edge onto the table, where a hand draws it back.">
               <source src="ex1_scissors_reversed.mp4" type="video/mp4">
-            </video>
-            <div class="vex-query"><b>Query:</b> Carefully observe the physical movement in the video. What happens to the object on the table?<br>Option A: The object is pushed and falls downwards off the edge of the table.<br>Option B: The object jumps from below the edge of the table upwards onto the surface, before being pulled back by a hand.</div>
+            </video></div>
+            <div class="vex-head q">Query</div>
+            <div class="vex-query">Carefully observe the physical movement in the video. What happens to the object on the table?<br>Option A: The object is pushed and falls downwards off the edge of the table.<br>Option B: The object jumps from below the edge of the table upwards onto the surface, before being pulled back by a hand.</div>
           </div>
           <div class="vex-col">
-            <div class="vex-head">Model response</div>
+            <div class="vex-head r">Model response</div>
             <div class="vex-answer prior">
               <div class="vex-who"><b>Video-R1</b><span>&#10007; Follows the prior</span></div>
               <p>Option A.</p>
@@ -906,14 +932,15 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
         </div>
         <div class="vex" id="vex-panel-2" role="tabpanel" aria-labelledby="vex-tab-2">
           <div class="vex-col">
-            <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex2_poster.jpg" width="640" height="360" aria-label="Example 2: a sports car drives over a dirt mound, leaves the ground and keeps floating in the air instead of coming back down.">
+            <div class="vex-head v">Input video</div>
+            <div class="vex-screen"><video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex2_poster.jpg" width="640" height="360" aria-label="Example 2: a sports car drives over a dirt mound, leaves the ground and keeps floating in the air instead of coming back down.">
               <source src="ex2_flying_car.mp4" type="video/mp4">
-            </video>
-            <div class="vex-query"><b>Query:</b> Is the car flying in the air or it fall down due to gravity?</div>
+            </video></div>
+            <div class="vex-head q">Query</div>
+            <div class="vex-query">Is the car flying in the air or it fall down due to gravity?</div>
           </div>
           <div class="vex-col">
-            <div class="vex-head">Model response</div>
+            <div class="vex-head r">Model response</div>
             <div class="vex-answer prior">
               <div class="vex-who"><b>Video-R1</b><span>&#10007; Follows the prior</span></div>
               <p>The car is not flying in the air due to gravity.</p>
@@ -926,14 +953,15 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
         </div>
         <div class="vex" id="vex-panel-3" role="tabpanel" aria-labelledby="vex-tab-3">
           <div class="vex-col">
-            <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex3_poster.jpg" width="1280" height="704" aria-label="Example 3: a clay pot lifts off a kitchen counter, tilts over in mid-air and settles on its side among fragments.">
+            <div class="vex-head v">Input video</div>
+            <div class="vex-screen"><video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex3_poster.jpg" width="1280" height="704" aria-label="Example 3: a clay pot lifts off a kitchen counter, tilts over in mid-air and settles on its side among fragments.">
               <source src="ex3_clay_pot.mp4" type="video/mp4">
-            </video>
-            <div class="vex-query"><b>Query:</b> Analyze the physical kinematics in this video. Does it accurately and realistically depict the following event without any object morphing or physical hallucinations: &lsquo;A clay pot falls from a shelf and hits the tiled floor, breaking into pieces, and coming to rest&rsquo;</div>
+            </video></div>
+            <div class="vex-head q">Query</div>
+            <div class="vex-query">Analyze the physical kinematics in this video. Does it accurately and realistically depict the following event without any object morphing or physical hallucinations: &lsquo;A clay pot falls from a shelf and hits the tiled floor, breaking into pieces, and coming to rest&rsquo;</div>
           </div>
           <div class="vex-col">
-            <div class="vex-head">Model response</div>
+            <div class="vex-head r">Model response</div>
             <div class="vex-answer prior">
               <div class="vex-who"><b>Qwen3-VL-Thinking</b><span>&#10007; Follows the prior</span></div>
               <p>Yes</p>
@@ -946,14 +974,15 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
         </div>
         <div class="vex" id="vex-panel-4" role="tabpanel" aria-labelledby="vex-tab-4">
           <div class="vex-col">
-            <div class="vex-head">Input video and query</div>
-            <video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex4_poster.jpg" width="432" height="240" aria-label="Example 4: a time-reversed clip in which a card lying on the floor flies up into a waiting hand.">
+            <div class="vex-head v">Input video</div>
+            <div class="vex-screen"><video class="vex-video" muted loop playsinline controls preload="metadata" poster="ex4_poster.jpg" width="432" height="240" aria-label="Example 4: a time-reversed clip in which a card lying on the floor flies up into a waiting hand.">
               <source src="ex4_card_reversed.mp4" type="video/mp4">
-            </video>
-            <div class="vex-query"><b>Query:</b> Carefully observe the physical movement in the video. Which direction does the object travel?<br>Option A: The object is thrown up into the air and then falls back down.<br>Option B: The object launches from the ground up into the air and lands in the hand.<br>Which option accurately describes the physical reality of the video?</div>
+            </video></div>
+            <div class="vex-head q">Query</div>
+            <div class="vex-query">Carefully observe the physical movement in the video. Which direction does the object travel?<br>Option A: The object is thrown up into the air and then falls back down.<br>Option B: The object launches from the ground up into the air and lands in the hand.<br>Which option accurately describes the physical reality of the video?</div>
           </div>
           <div class="vex-col">
-            <div class="vex-head">Model response</div>
+            <div class="vex-head r">Model response</div>
             <div class="vex-answer prior">
               <div class="vex-who"><b>InternVL-3.5-Thinking</b><span>&#10007; Follows the prior</span></div>
               <p>Option A.</p>
