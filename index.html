@@ -520,6 +520,47 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
   header { padding-top: 40px; }
   .plate { padding: 8px; }
 }
+/* Page layout: a wider canvas, a centred header, and sections that use the full width instead of a left column. */
+.wrap { max-width: 1280px; padding: 0 32px; }
+header .wrap { text-align: center; }
+header h1, .subtitle, .lede { margin-left: auto; margin-right: auto; }
+.authors, .links { justify-content: center; }
+.lede { max-width: 68ch; font-size: 21px; }
+nav .wrap { justify-content: center; }
+footer { text-align: center; }
+.tug-head p, .tug-note { margin-left: auto; margin-right: auto; }
+.tug-ctl { justify-content: center; }
+.tug-stage { text-align: left; }
+.tug-note { max-width: 100ch; }
+figcaption, .probe-note, .table-note { max-width: 100ch; }
+section > h2 { max-width: none; }
+.sec-head { margin-bottom: 4px; }
+.sec-head.sub { margin-top: 44px; }
+.sec-head.sub h3 { font-size: clamp(21px, 2.4vw, 26px); margin-bottom: 10px; }
+.glance-wrap { margin-top: 30px; }
+.glance { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.glance div { background: var(--surface); padding: 22px 20px; display: grid; gap: 8px; align-content: start; }
+.glance b { font: 800 clamp(32px, 3.6vw, 46px)/1 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.glance span { font-size: 15px; line-height: 1.4; color: var(--muted); max-width: 26ch; }
+.glance .up b { color: var(--gain); } .glance .zero b { color: var(--attn); }
+.abl-grid .table-scroll { margin-top: 18px; }
+.bib pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 980px) {
+  .sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 56px; align-items: end; }
+  .sec-head h2, .sec-head.sub h3 { margin-bottom: 0; }
+  .sec-head .prose p, .abs-grid .prose p { max-width: none; }
+  .abs-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .glance-wrap { margin-top: 0; }
+  .abl-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+  .abl-grid .prose p { max-width: none; }
+  .abl-grid .table-scroll { margin-top: 30px; }
+  .end-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+}
+@media (min-width: 1100px) {
+  .tug-stage { grid-template-columns: 330px minmax(0, 1fr); gap: 8px 36px; padding: 26px 30px 22px; }
+}
+@media (max-width: 480px) { .wrap { padding: 0 16px; } }
+
 </style>
 </head>
 <body>
@@ -677,20 +718,27 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
   </figure>
 
   <section id="abstract">
-    <div class="eyebrow">Abstract</div>
+    <div class="abs-grid"><div><div class="eyebrow">Abstract</div>
     <div class="prose">
       <p>Modern video models have significantly advanced the field of video understanding. However, as these models generate responses, they overly depend on intrinsic textual priors rather than actual visual evidence, fundamentally restricting their performance. This over-reliance, called <em>vision-knowledge conflicts</em>, is especially evident in videos depicting counterfactual physics, where models hallucinate standard physics rules rather than processing the actual counterfactual visual input.</p>
       <p>Our mechanistic analyses reveal that as Transformer layers deepen, these language priors progressively dominate the residual stream, effectively overshadowing the visual tokens. To resolve this issue, we propose <strong>VERTEX</strong> (Visual Evidence Restoration and Textual EXclusion), a zero-shot, inference-time intervention framework. VERTEX first isolates physical motion to generate binary kinematic masks, which are directly utilized to construct distinct latent geometric subspaces. During inference, the framework actively rebalances the model by strengthening its focus on actual visual evidence while filtering out parametric textual biases.</p>
       <p>Evaluations on counterfactual physics benchmarks show that VERTEX reduces vision-knowledge conflicts, outperforming standard baselines and providing a more robust framework for grounded video understanding.</p>
-    </div>
+    </div></div><aside class="glance-wrap" aria-label="Key numbers">
+      <div class="eyebrow">At a glance</div>
+      <div class="glance">
+        <div><b>22 / 24</b><span>model and benchmark pairs improve with VERTEX</span></div>
+        <div class="up"><b>+7.15</b><span>points for Video-R1 on VideoHallu-Physics <span style="white-space:nowrap">(59.18 &#8594; 66.33)</span></span></div>
+        <div class="zero"><b>0</b><span>training steps and weight edits; applied at inference time</span></div>
+        <div><b>6 &#215; 4</b><span>VideoLLMs evaluated on four counterfactual-physics benchmarks</span></div>
+      </div>
+    </aside></div>
   </section>
 
   <section id="problem">
-    <div class="eyebrow">Problem</div>
-    <h2>Accuracy barely moves when the motion is taken away</h2>
-    <div class="prose">
+    <div class="sec-head"><div><div class="eyebrow">Problem</div>
+    <h2>Accuracy barely moves when the motion is taken away</h2></div><div class="prose">
       <p>We ask a video reasoning model the same questions under four input conditions. If it relied on motion, a single still frame or a reversed clip should hurt. For Video-R1 on VideoHallu-Physics, both score about the same as the full video. Only removing the video altogether costs accuracy.</p>
-    </div>
+    </div></div>
     <dl class="probe">
       <div><dt>Full video</dt><dd>59.18</dd></div>
       <div><dt>First frame only</dt><dd>58.16</dd></div>
@@ -699,10 +747,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
     </dl>
     <p class="probe-note">Accuracy (%) of Video-R1 on VideoHallu-Physics, 196 questions.</p>
 
-    <div class="prose" style="margin-top:34px">
-      <h3>Where the prior takes over</h3>
-      <p>A logit-lens probe reads, at every layer, whether each block favours the textbook answer or the answer the video supports. The <span class="attn">attention blocks</span> favour the video in 20 of 28 layers. The <span class="mlp">MLP blocks</span> swing both ways, and then the last one favours the textbook answer by 8.39, against about 1.3 the other way from attention in the same layer. The prior wins at the output.</p>
-    </div>
+    <div class="sec-head sub"><h3>Where the prior takes over</h3><div class="prose"><p>A logit-lens probe reads, at every layer, whether each block favours the textbook answer or the answer the video supports. The <span class="attn">attention blocks</span> favour the video in 20 of 28 layers. The <span class="mlp">MLP blocks</span> swing both ways, and then the last one favours the textbook answer by 8.39, against about 1.3 the other way from attention in the same layer. The prior wins at the output.</p></div></div>
     <figure class="lens">
       <div class="lens-card" id="lens-card" hidden>
         <div class="lens-head">
@@ -795,11 +840,10 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
   </section>
 
   <section id="results">
-    <div class="eyebrow">Results</div>
-    <h2>Accuracy rises in 22 of 24 model and benchmark pairs</h2>
-    <div class="prose">
+    <div class="sec-head"><div><div class="eyebrow">Results</div>
+    <h2>Accuracy rises in 22 of 24 model and benchmark pairs</h2></div><div class="prose">
       <p>We apply VERTEX to three standard VideoLLMs and three video reasoning models, and evaluate on four benchmarks built around motion that contradicts everyday expectations. Two of them contain time-reversed real videos.</p>
-    </div>
+    </div></div>
     <div class="table-scroll">
       <table>
         <thead>
@@ -925,12 +969,11 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
   </section>
 
   <section id="ablation">
-    <div class="eyebrow">Ablation</div>
+    <div class="abl-grid"><div><div class="eyebrow">Ablation</div>
     <h2>Each component contributes</h2>
     <div class="prose">
       <p>On VideoHallu-Physics with Video-R1, replacing or removing any single component lowers accuracy. Using one global subspace in place of per-input subspaces removes the gain entirely.</p>
-    </div>
-    <div class="table-scroll" style="max-width:720px">
+    </div></div><div><div class="table-scroll">
       <table>
         <thead>
           <tr><th scope="col">Configuration</th><th scope="col">Mask</th><th scope="col">Subspace</th><th scope="col">Suppress</th><th scope="col">Inject</th><th scope="col">Acc.</th></tr>
@@ -944,10 +987,10 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
           <tr class="full"><th scope="row">VERTEX (full)</th><td>Kinematic</td><td>Per input</td><td>Yes</td><td>Yes</td><td>66.33</td></tr>
         </tbody>
       </table>
-    </div>
+    </div></div></div>
   </section>
 
-  <section id="limits">
+  <div class="end-grid"><section id="limits">
     <div class="eyebrow">Limitations</div>
     <h2>What VERTEX does not do yet</h2>
     <ul class="plain">
@@ -970,7 +1013,7 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 40
   year      = {2027}
 }</pre>
     </div>
-  </section>
+  </section></div>
 
 </main>
 
