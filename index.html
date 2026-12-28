@@ -582,76 +582,9 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
   .vex-answer p { font-size: 19px; font-weight: 600; max-width: none; }
 }
 
-/* Opening clip (under three seconds, no input needed): a short film of the paper's message, then the sheet lifts away.
-   A click, tap or key press skips it. Hidden unless a script shows it, so the page is never blocked without JavaScript. */
-.lab { display: none; }
-.lab.show { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; padding: 20px; overflow: hidden; outline: none; cursor: pointer; color: #e9ecf1;
-  background: linear-gradient(180deg, #0a0e1a 0%, #111936 62%, #1a1f3d 100%);
-  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, .45);
-  transition: transform .95s cubic-bezier(.75, 0, .2, 1) .1s; }
-.lab.open { transform: translateY(-104%); pointer-events: none; }
-.lab-stage { width: min(1180px, 100%, calc((100vh - 120px) * 16 / 9)); display: grid; gap: 14px; justify-items: center; animation: lab-in .5s ease-out both; }
-@keyframes lab-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
-.lab-screen { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: #0a0e1a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 90px -30px #000, 0 0 80px -30px rgba(79, 125, 243, .6); }
-.lab-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.lab-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .12); }
-.lab-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ee6a8d, #6a92f5 55%, #5fe3d6); transition: width .3s linear; }
-.lab-skip { all: unset; cursor: pointer; font: 500 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #9ba6b5; border-bottom: 1px solid #9ba6b5; padding: 4px 0; }
-.lab-skip:hover { color: #fff; border-color: #fff; }
-.lab-skip:focus-visible { outline: 2px solid #86a8ff; outline-offset: 4px; }
-@media (max-width: 640px) {
-  .lab.show { padding: 12px; }
-  .lab-screen { border-radius: 12px; }
-}
-@media (prefers-reduced-motion: reduce) { .lab-stage { animation: none; } .lab-prog i { transition: none; } }
-
 </style>
 </head>
 <body>
-<div class="lab" id="gate" role="dialog" aria-modal="true" aria-label="Opening clip, about three seconds. Press any key or click to skip." tabindex="-1">
-  <div class="lab-stage">
-    <div class="lab-screen">
-      <video class="lab-video" id="gate-video" muted playsinline preload="auto" width="1280" height="720" poster="intro_poster.jpg" src="intro.mp4" aria-label="Animated summary, three seconds. An eye stands for the model. For the baseline it looks at an open textbook and ignores a clip of a car floating in the air, marked with a cross. With VERTEX it turns to the clip and follows the car, marked with a tick."></video>
-      <div class="lab-prog" aria-hidden="true"><i id="gate-prog"></i></div>
-    </div>
-    <button type="button" class="lab-skip" id="gate-skip">Skip intro</button>
-  </div>
-</div>
-<script>
-/* Show the opening clip, unless the visitor prefers reduced motion or came through a link to a section.
-   The page opens when the clip ends, on any click, tap or key, and by itself if the clip cannot start. */
-(function () {
-  var gate = document.getElementById("gate"), doc = document.documentElement, opened = false, started = false;
-  var video = document.getElementById("gate-video"), bar = document.getElementById("gate-prog");
-  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var rest = "body > header, body > nav, body > main, body > footer";
-  window.__gateOpen = function () {
-    if (opened || !gate) return; opened = true;
-    try { video.pause(); } catch (e) {}
-    gate.classList.add("open"); doc.style.overflow = "";
-    document.querySelectorAll(rest).forEach(function (el) { el.inert = false; });
-    setTimeout(function () { if (gate.parentNode) gate.parentNode.removeChild(gate); }, 1300);
-  };
-  if (!gate || !video || calm || location.hash.length > 1) { if (gate) gate.parentNode.removeChild(gate); return; }
-  gate.classList.add("show"); doc.style.overflow = "hidden";
-  gate.addEventListener("click", window.__gateOpen);
-  gate.addEventListener("keydown", window.__gateOpen);
-  function play() { if (opened) return; var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  video.addEventListener("playing", function () { started = true; });
-  video.addEventListener("canplay", function () { if (video.paused && !video.ended) play(); });   // also after the clip was found at another path
-  video.addEventListener("timeupdate", function () { if (video.duration) bar.style.width = (100 * video.currentTime / video.duration).toFixed(1) + "%"; });
-  video.addEventListener("ended", function () { bar.style.width = "100%"; setTimeout(window.__gateOpen, 250); });
-  play();
-  setTimeout(function () { if (!started) window.__gateOpen(); }, 4000);   // the clip is missing, blocked or too slow: do not keep the visitor waiting
-  setTimeout(window.__gateOpen, 8000);                                      // never longer than this
-  try { gate.focus({ preventScroll: true }); } catch (e) {}
-  document.addEventListener("DOMContentLoaded", function () {
-    if (opened) return;
-    document.querySelectorAll(rest).forEach(function (el) { el.inert = true; });
-  });
-})();
-</script>
-
 <div class="streams" aria-hidden="true"><span></span><span></span></div>
 
 <header>
