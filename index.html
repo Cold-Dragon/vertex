@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Theme: use the visitor's last choice if there is one; otherwise the page follows the system setting. */
+(function () { try { var t = localStorage.getItem("vertex-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <style>
 /* Layout: one left-aligned column, 1040px max. Running text capped near 66 characters;
    figures sit on white plates and span the full column. Two stream colours carry meaning
@@ -582,10 +586,47 @@ figcaption, .probe-note, .table-note { max-width: 100ch; margin-left: auto; marg
   .vex-answer p { font-size: 19px; font-weight: 600; max-width: none; }
 }
 
+/* Light / Dark buttons, top right of the page. They set data-theme on <html>, which the colour tokens above follow. */
+.theme { position: absolute; top: 20px; right: max(32px, calc(50% - 608px)); z-index: 5; display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.theme button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font: 500 14px var(--font-body); color: var(--muted); }
+.theme button svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme button:hover { color: var(--ink); }
+.theme button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.theme button:focus-visible { outline: 2px solid var(--attn); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .theme { top: 14px; right: 16px; }
+  .theme button { padding: 6px 8px; }
+  .theme button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
 </style>
 </head>
 <body>
 <div class="streams" aria-hidden="true"><span></span><span></span></div>
+
+<div class="theme" role="group" aria-label="Colour theme">
+  <button type="button" data-theme-set="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg><span>Light</span></button>
+  <button type="button" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg><span>Dark</span></button>
+</div>
+<script>
+/* Light / Dark buttons. With no choice made yet, the pressed button shows what the system setting gives. */
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll(".theme button");
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() { var t = root.getAttribute("data-theme"); return t === "light" || t === "dark" ? t : (mq && mq.matches ? "dark" : "light"); }
+  function paint() { var c = current(); btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === c ? "true" : "false"); }); }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-theme-set");
+      root.setAttribute("data-theme", t);
+      try { localStorage.setItem("vertex-theme", t); } catch (e) {}
+      paint();
+    });
+  });
+  if (mq) { if (mq.addEventListener) mq.addEventListener("change", paint); else if (mq.addListener) mq.addListener(paint); }
+  paint();
+})();
+</script>
 
 <header>
   <div class="wrap">
